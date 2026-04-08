@@ -1,0 +1,18 @@
+News.css Aesthetic Upgrade Plan
+=====================
+
+**Current Problems:**
+- Flat dark cards, no depth
+- No modern glassmorphism
+- Weak hover states
+- Slider static
+- Missing visual hierarchy
+
+**Changes (Glassmorphism + Neon):**
+1. .news-container: `backdrop-filter: blur(20px); background: rgba(15,23,42,0.8); border: 1px solid rgba(56,189,248,0.2)`
+2. .news-card: `background: rgba(15,23,42,0.6); border: 1px solid rgba(56,189,248,0.3); box-shadow: 0 8px 32px rgba(0,0,0,0.3); backdrop-filter: blur(10px)`
+3. Hover: `transform: translateY(-10px) scale(1.02); border-color: #38bdf8; box-shadow: 0 20px 40px rgba(56,189,248,0.2)`
+4. Slider: Auto-rotation + gradient overlays
+5. Typography: Better gradients (`background: linear-gradient(45deg, #38bdf8, #06b6d4)`)
+
+Ready to apply? Confirm → I'll update news.css

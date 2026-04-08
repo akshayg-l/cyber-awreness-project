@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Quiz - Cyber Security Awareness</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+
+<header>
+    <h1>Cyber Security Awareness</h1>
+    <p>Stay Safe • Stay Secure • Stay Smart</p>
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="quiz.html" class="active">Quiz</a>
+        <a href="lab.html">Mini Lab</a>
+    </nav>
+<button class="hamburger-btn" onclick="toggleHamburger()" title="Menu">☰</button>
+    <div class="hamburger-menu" id="hamburgerMenu">
+      <a href="setting.html" class="hamburger-item">⚙️ Settings</a>
+      <a href="#" onclick="toggleTheme()" class="hamburger-item">🌙 Theme</a>
+      <a href="#" onclick="handleProfileClick(event)" class="hamburger-item">👤 Profile</a>
+    </div>
+
+</header>
+
+<section class="quiz-container">
+    <h2>🛡️ Cybersecurity Knowledge Quiz</h2>
+    <p class="quiz-intro">Test your cybersecurity knowledge with interactive quizzes!</p>
+    
+    <!-- Quiz Segment Selection -->
+    <div id="quiz-selection" class="quiz-selection">
+        <h3>Select a Quiz Segment</h3>
+        <p class="selection-subtitle">Choose a topic to test your knowledge</p>
+        
+        <div class="segment-grid">
+            <div class="segment-card" onclick="startQuiz('general')">
+                <div class="segment-icon">🛡️</div>
+                <h4>General Awareness</h4>
+                <p>Test your general cybersecurity knowledge</p>
+                <span class="segment-count">10 Questions</span>
+            </div>
+            
+            <div class="segment-card" onclick="startQuiz('basic')">
+                <div class="segment-icon">🌱</div>
+                <h4>Basic Awareness</h4>
+                <p>Fundamental cybersecurity concepts for beginners</p>
+                <span class="segment-count">10 Questions</span>
+            </div>
+            
+            <div class="segment-card" onclick="startQuiz('intermediate')">
+                <div class="segment-icon">📚</div>
+                <h4>Intermediate Level</h4>
+                <p>Intermediate cybersecurity concepts and threats</p>
+                <span class="segment-count">10 Questions</span>
+            </div>
+            
+            <div class="segment-card" onclick="startQuiz('advanced')">
+                <div class="segment-icon">🔐</div>
+                <h4>Advanced Cybersecurity</h4>
+                <p>Advanced threats and attack techniques</p>
+                <span class="segment-count">10 Questions</span>
+            </div>
+            
+            <div class="segment-card" onclick="startQuiz('network')">
+                <div class="segment-icon">🌐</div>
+                <h4>Network Security</h4>
+                <p>Network security and protective measures</p>
+                <span class="segment-count">10 Questions</span>
+            </div>
+            
+            <div class="segment-card" onclick="startQuiz('bestPractices')">
+                <div class="segment-icon">✅</div>
+                <h4>Best Practices</h4>
+                <p>Cybersecurity best practices and habits</p>
+                <span class="segment-count">10 Questions</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Original Start Screen (for backward compatibility) -->
+    <div id="quiz-start" class="quiz-start" style="display: none;">
+        <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
+    </div>
+
+    <!-- Quiz Content -->
+    <div id="quiz-content" class="quiz-content" style="display: none;">
+        <div class="quiz-header-info">
+            <span id="segment-title" class="segment-title">General Awareness</span>
+        </div>
+        <div class="quiz-progress">
+            <span>Question <span id="current-q">1</span> of <span id="total-q">10</span></span>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div id="question-container" class="question-container">
+            <h3 id="question-text"></h3>
+            <div id="options-container" class="options-container"></div>
+        </div>
+
+        <button id="next-btn" class="next-btn" onclick="nextQuestion()" style="display: none;">Next Question</button>
+        <button id="submit-btn" class="submit-btn" onclick="submitQuiz()" style="display: none;">Submit Quiz</button>
+    </div>
+
+    <!-- Quiz Result -->
+    <div id="quiz-result" class="quiz-result" style="display: none;">
+        <h2>🎉 Quiz Complete!</h2>
+        <p class="result-segment">Segment: <span id="segment-info">General Awareness</span></p>
+        <div class="score-display">
+            <div class="score-circle">
+                <span id="final-score">0</span>
+                <span class="score-total">/10</span>
+            </div>
+        </div>
+        <p id="result-message" class="result-message"></p>
+        <div class="result-details">
+            <p>Correct Answers: <span id="correct-count">0</span></p>
+            <p>Wrong Answers: <span id="wrong-count">0</span></p>
+        </div>
+        <button class="retry-btn" onclick="retakeQuiz()">Take Another Quiz</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Cyber Security Awareness Project</p>
+</footer>
+
+<script src="api.js"></script>
+<script src="quiz.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+

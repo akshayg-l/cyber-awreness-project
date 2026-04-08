@@ -1,0 +1,1318 @@
+
+/* ==================== Attack Simulator Styles ==================== */
+.simulator-container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 30px;
+    background: #020617;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.simulator-container h2 {
+    text-align: center;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.simulator-intro {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+/* Cyber Score Stats */
+.attack-sim-stats {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 2px solid #38bdf8;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.sim-stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.sim-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 25px;
+    background: rgba(56, 189, 248, 0.1);
+    border-radius: 10px;
+    min-width: 120px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 5px;
+}
+
+/* Simulator Tabs */
+.sim-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #334155;
+    padding-bottom: 20px;
+}
+
+.sim-tab {
+    padding: 12px 20px;
+    background: #1e293b;
+    color: #94a3b8;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.sim-tab:hover {
+    border-color: #38bdf8;
+    color: white;
+}
+
+.sim-tab.active {
+    background: #38bdf8;
+    color: #0f172a;
+    border-color: #38bdf8;
+}
+
+/* Simulator Section */
+.sim-section {
+    display: none;
+}
+
+.sim-section h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.sim-description {
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+/* Phishing Email Styles */
+.phishing-email {
+    background: #f8fafc;
+    border-radius: 8px;
+    overflow: hidden;
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+.email-header {
+    background: #e2e8f0;
+    padding: 15px 20px;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+.email-header p {
+    margin: 5px 0;
+}
+
+.email-body {
+    padding: 20px;
+    line-height: 1.8;
+}
+
+.email-body p {
+    margin: 10px 0;
+}
+
+/* Clue/Clickable elements */
+.clue {
+    cursor: pointer;
+    padding: 2px 5px;
+    border-radius: 3px;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.clue:hover {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+.clue-found {
+    background: #fee2e2;
+    border: 2px solid #ef4444;
+    padding: 5px 10px;
+}
+
+/* Simulation Actions */
+.sim-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.check-btn, .reset-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.check-btn {
+    background: #38bdf8;
+    color: #0f172a;
+}
+
+.check-btn:hover {
+    background: #0ea5e9;
+    transform: scale(1.02);
+}
+
+.reset-btn {
+    background: #475569;
+    color: white;
+}
+
+.reset-btn:hover {
+    background: #64748b;
+}
+
+/* Simulation Result */
+.sim-result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    display: none;
+}
+
+.sim-result.show {
+    display: block;
+}
+
+.sim-result h4 {
+    margin: 0 0 10px 0;
+    color: white;
+}
+
+.sim-result p {
+    margin: 8px 0;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.sim-result ul {
+    margin: 10px 0;
+    padding-left: 20px;
+    color: #cbd5e1;
+}
+
+.sim-result li {
+    margin: 8px 0;
+}
+
+.result-safe {
+    color: #22c55e;
+}
+
+.result-unsafe {
+    color: #ef4444;
+}
+
+.result-warning {
+    color: #f59e0b;
+}
+
+/* ==================== Email Inbox Simulator Styles ==================== */
+.email-inbox-container {
+    background: #f8fafc;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.inbox-header {
+    background: white;
+    padding: 15px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.inbox-toolbar {
+    display: flex;
+    gap: 10px;
+}
+
+.toolbar-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.toolbar-btn:hover {
+    background: #e2e8f0;
+}
+
+.inbox-search input {
+    flex: 1;
+    padding: 8px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    font-size: 14px;
+    background: #f1f5f9;
+}
+
+.email-list {
+    max-height: 400px;
+    overflow-y: auto;
+    background: white;
+}
+
+.email-item {
+    display: grid;
+    grid-template-columns: 30px 30px 150px 1fr 1fr 80px;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.email-item:hover {
+    background: #f8fafc;
+}
+
+.email-item.phishing {
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.email-item.phishing:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.email-item.safe {
+    background: rgba(34, 197, 94, 0.05);
+}
+
+.email-item.safe:hover {
+    background: rgba(34, 197, 94, 0.1);
+}
+
+.email-item.marked-phishing {
+    background: rgba(239, 68, 68, 0.2) !important;
+    border-left: 4px solid #ef4444;
+}
+
+.email-item.marked-safe {
+    background: rgba(34, 197, 94, 0.2) !important;
+    border-left: 4px solid #22c55e;
+}
+
+.email-checkbox input {
+    cursor: pointer;
+}
+
+.email-star {
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.email-sender {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.sender-suspicious {
+    color: #dc2626;
+}
+
+.sender-safe {
+    color: #16a34a;
+}
+
+.email-subject {
+    font-weight: 500;
+    color: #334155;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.subject-suspicious {
+    color: #dc2626;
+}
+
+.subject-safe {
+    color: #16a34a;
+}
+
+.email-preview {
+    color: #64748b;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.email-time {
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: right;
+}
+
+/* Email Detail View */
+.inbox-email-detail {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.detail-header {
+    display: flex;
+    gap: 10px;
+    padding: 15px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.back-btn, .report-btn, .safe-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.back-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.back-btn:hover {
+    background: #cbd5e1;
+}
+
+.report-btn {
+    background: #ef4444;
+    color: white;
+}
+
+.report-btn:hover {
+    background: #dc2626;
+}
+
+.safe-btn {
+    background: #22c55e;
+    color: white;
+}
+
+.safe-btn:hover {
+    background: #16a34a;
+}
+
+.detail-content {
+    padding: 30px;
+}
+
+.detail-sender, .detail-subject {
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+.detail-sender strong, .detail-subject strong {
+    color: #334155;
+}
+
+.detail-body {
+    line-height: 1.8;
+    color: #334155;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+}
+
+.detail-body a {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+.inbox-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.inbox-tips {
+    margin-top: 30px;
+    padding: 20px;
+    background: #1e293b;
+    border-radius: 8px;
+}
+
+.inbox-tips h4 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.inbox-tips ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #cbd5e1;
+}
+
+.inbox-tips li {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.inbox-tips strong {
+    color: #ef4444;
+}
+
+/* Fake Login Page Styles */
+.fake-login-page {
+    background: #f8fafc;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.browser-bar {
+    background: #e2e8f0;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+}
+
+.url-display {
+    font-family: monospace;
+    font-size: 12px;
+    color: #64748b;
+    background: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.login-form {
+    padding: 30px;
+    text-align: center;
+    background: white;
+}
+
+.fake-logo {
+    width: 60px;
+    height: 60px;
+    background: #1877f2;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.login-form h4 {
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+.fake-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.fake-login-btn {
+    width: 100%;
+    padding: 12px;
+    background: #1877f2;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.fake-link {
+    display: block;
+    color: #1877f2;
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.fake-link:hover {
+    text-decoration: underline;
+}
+
+/* URL Checker Styles */
+.url-checker {
+    background: #0f172a;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    margin-bottom: 20px;
+}
+
+.url-input-wrapper {
+    display: flex;
+    gap: 10px;
+}
+
+.url-input-wrapper input {
+    flex: 1;
+    padding: 12px 15px;
+    background: #1e293b;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+}
+
+.url-input-wrapper input:focus {
+    outline: none;
+    border-color: #38bdf8;
+}
+
+.check-url-btn {
+    padding: 12px 25px;
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.check-url-btn:hover {
+    background: #0ea5e9;
+}
+
+/* URL Tips */
+.url-tips {
+    margin-top: 30px;
+    padding: 20px;
+    background: #1e293b;
+    border-radius: 8px;
+}
+
+.url-tips h4 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.url-tips ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #cbd5e1;
+}
+
+.url-tips li {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.url-tips strong {
+    color: #ef4444;
+}
+
+/* WiFi List Styles */
+.wifi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.wifi-option {
+    padding: 20px;
+    background: #0f172a;
+    border: 2px solid #334155;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 16px;
+    color: white;
+}
+
+.wifi-option:hover {
+    border-color: #38bdf8;
+    background: #1e293b;
+}
+
+.wifi-option.safe {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, 0.1);
+}
+
+.wifi-option.safe:hover {
+    background: rgba(34, 197, 94, 0.2);
+}
+
+/* WiFi Scenarios */
+.wifi-scenarios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #334155;
+}
+
+.scenario-btn {
+    padding: 10px 18px;
+    background: #1e293b;
+    color: #94a3b8;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.scenario-btn:hover {
+    border-color: #38bdf8;
+    color: white;
+}
+
+.scenario-btn.active {
+    background: #38bdf8;
+    color: #0f172a;
+    border-color: #38bdf8;
+}
+
+.wifi-scenario h4 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.sim-subdesc {
+    color: #94a3b8;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* Network Scanner */
+.wifi-network-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.wifi-network-card {
+    display: flex;
+    align-items: center;
+    padding: 18px 20px;
+    background: #0f172a;
+    border: 2px solid #334155;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.wifi-network-card:hover {
+    border-color: #38bdf8;
+    background: #1e293b;
+    transform: translateX(5px);
+}
+
+.wifi-network-card.selected {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.15);
+}
+
+.wifi-network-card.safe:hover {
+    border-color: #22c55e;
+}
+
+.network-icon {
+    font-size: 28px;
+    margin-right: 15px;
+}
+
+.network-info {
+    flex: 1;
+}
+
+.network-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.network-signal {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.security-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.security-badge.open {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    border: 1px solid #ef4444;
+}
+
+.security-badge.secured {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+    border: 1px solid #f59e0b;
+}
+
+.security-badge.secure {
+    background: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+    border: 1px solid #22c55e;
+}
+
+/* Password Challenge */
+.password-challenge {
+    background: #0f172a;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.challenge-scenario {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #334155;
+}
+
+.scenario-icon {
+    font-size: 40px;
+}
+
+.scenario-text p {
+    color: #cbd5e1;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.password-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.password-option {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background: #1e293b;
+    border: 2px solid #334155;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.password-option:hover {
+    border-color: #38bdf8;
+    background: #334155;
+}
+
+.password-option.selected {
+    border-color: #38bdf8;
+}
+
+.password-option.correct {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, 0.15);
+}
+
+.password-option.wrong {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.15);
+}
+
+.option-icon {
+    font-size: 24px;
+    margin-right: 15px;
+}
+
+.option-name {
+    flex: 1;
+    font-weight: 600;
+    color: white;
+}
+
+.option-status {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* MITM Attack */
+.mitm-visualization {
+    margin: 20px 0;
+}
+
+.mitm-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 25px;
+    background: #0f172a;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.mitm-device {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background: #1e293b;
+    border-radius: 12px;
+    min-width: 100px;
+}
+
+.device-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.device-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.attacker-device {
+    border: 2px solid #ef4444;
+    position: relative;
+}
+
+.capture-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #ef4444;
+    color: white;
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 10px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.mitm-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.arrow-label {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.arrow {
+    font-size: 20px;
+    animation: dataFlow 1s infinite;
+}
+
+@keyframes dataFlow {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+}
+
+.captured-data-panel {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.captured-data-panel h5 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.captured-packets {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.packet {
+    padding: 10px 15px;
+    background: #0f172a;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-family: monospace;
+    font-size: 13px;
+    color: #cbd5e1;
+    border-left: 3px solid #ef4444;
+}
+
+.packet.waiting {
+    color: #64748b;
+    font-style: italic;
+    border-left: 3px solid #64748b;
+}
+
+.packet-time {
+    color: #64748b;
+    margin-right: 10px;
+}
+
+.mitm-controls {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.connect-btn {
+    background: #38bdf8;
+    color: #0f172a;
+}
+
+.connect-btn:hover:not(:disabled) {
+    background: #0ea5e9;
+}
+
+.danger-btn {
+    background: #ef4444;
+    color: white;
+}
+
+.danger-btn:hover:not(:disabled) {
+    background: #dc2626;
+}
+
+/* Packet Sniffing Demo */
+.packet-demo {
+    margin: 20px 0;
+}
+
+.activity-monitor {
+    background: #0f172a;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 2px solid #334155;
+}
+
+.monitor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+}
+
+.monitor-title {
+    font-weight: 600;
+    color: white;
+}
+
+.monitor-status {
+    color: #22c55e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.monitor-content {
+    padding: 15px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.packet-line {
+    padding: 10px 15px;
+    background: #1e293b;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-family: monospace;
+    font-size: 12px;
+    color: #cbd5e1;
+    border-left: 3px solid #64748b;
+}
+
+.packet-line.waiting {
+    color: #64748b;
+    font-style: italic;
+}
+
+.packet-line.captured {
+    border-left-color: #ef4444;
+    animation: flash 0.5s;
+}
+
+.packet-line.secure {
+    border-left-color: #22c55e;
+}
+
+@keyframes flash {
+    0% { background: rgba(239, 68, 68, 0.3); }
+    100% { background: #1e293b; }
+}
+
+.packet-type {
+    color: #f59e0b;
+    margin-right: 10px;
+}
+
+.packet-info {
+    margin-bottom: 20px;
+}
+
+.packet-info h5 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.info-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    background: #1e293b;
+    border-radius: 10px;
+    text-align: center;
+    border: 2px solid #334155;
+}
+
+.info-card.dangerous {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.info-card.warning {
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.1);
+}
+
+.info-card.safe {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, 0.1);
+}
+
+.info-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.info-label {
+    font-size: 14px;
+    color: white;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.info-status {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.info-card.dangerous .info-status {
+    color: #ef4444;
+}
+
+.info-card.warning .info-status {
+    color: #f59e0b;
+}
+
+.info-card.safe .info-status {
+    color: #22c55e;
+}
+
+.demo-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.demo-controls .action-btn {
+    background: #475569;
+    color: white;
+}
+
+.demo-controls .action-btn:hover {
+    background: #64748b;
+}
+
+/* WiFi Tips */
+.wifi-tips {
+    margin-top: 30px;
+    padding: 25px;
+    background: #1e293b;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.wifi-tips h4 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.wifi-tips ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #cbd5e1;
+}
+
+.wifi-tips li {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.wifi-tips strong {
+    color: #ef4444;
+}
+
+/* Main Navigation (from existing style.css) */
+.main-nav {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.main-nav a {
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 8px 16px;
+    margin: 0 5px;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.main-nav a:hover {
+    color: white;
+    background: rgba(56, 189, 248, 0.1);
+}
+
+.main-nav a.active {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .simulator-container {
+        margin: 10px;
+        padding: 20px;
+    }
+
+    .sim-tabs {
+        flex-direction: column;
+    }
+
+    .sim-tab {
+        width: 100%;
+        text-align: center;
+    }
+
+    .sim-actions {
+        flex-direction: column;
+    }
+
+    .url-input-wrapper {
+        flex-direction: column;
+    }
+
+    .main-nav {
+        position: static;
+        transform: none;
+        margin-top: 15px;
+    }
+
+    .main-nav a {
+        display: inline-block;
+        margin: 3px;
+        font-size: 14px;
+    }
+    
+    /* Email inbox responsive */
+    .email-item {
+        grid-template-columns: 30px 30px 1fr;
+    }
+    
+    .email-preview, .email-time {
+        display: none;
+    }
+}
+
+

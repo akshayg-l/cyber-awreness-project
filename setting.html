@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings - Cyber Security Awareness</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chatbot-styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Cyber Security Awareness</h1>
+    <p>Stay Safe • Stay Secure • Stay Smart</p>
+    <div class="header-buttons">
+        <a href="index.html" class="back-btn">Home</a>
+        <a href="profile.html" class="back-btn">Profile</a>
+    </div>
+</header>
+
+<section class="profile-section">
+    <h2>⚙️ Settings</h2>
+    <div class="profile-info">
+        <div class="profile-item">
+            <label for="setting-notifications">Notifications:</label>
+            <span class="profile-value">
+                <input type="checkbox" id="setting-notifications" checked> Enable notifications
+            </span>
+        </div>
+        <div class="profile-item">
+            <label for="setting-theme">Theme:</label>
+            <span class="profile-value">
+                <select id="setting-theme" style="padding: 8px; background: #0f172a; color: white; border: 1px solid #475569; border-radius: 5px;">
+                    <option value="dark">Dark Mode</option>
+                    <option value="light">Light Mode</option>
+                </select>
+            </span>
+        </div>
+        <div class="profile-item">
+            <label for="setting-privacy">Privacy:</label>
+            <span class="profile-value">
+                <input type="checkbox" id="setting-privacy" checked> Make profile public
+            </span>
+        </div>
+    </div>
+    <div style="margin-top: 20px;">
+        <button class="login-btn" onclick="saveSettings()">Save Settings</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Cyber Security Awareness Project</p>
+</footer>
+
+<!-- Chatbot Fixed Icon (Bottom Left) -->
+<a href="#" onclick="toggleChatbot()" class="chatbot-icon-fixed" title="AI Assistant">🤖</a>
+
+<!-- Chatbot Popup -->
+<div id="chatbot-popup" class="chatbot-popup" style="display: none;">
+    <div class="chatbox">
+        <div class="header">
+            <span>🤖 Cyber Awareness Bot</span>
+            <span onclick="toggleChatbot()" style="cursor: pointer; float: right;">✕</span>
+        </div>
+        <div class="messages" id="chatbot-messages">
+            <div class="msg bot">
+                Hello 👋 I'm your Cyber Awareness Assistant.<br>
+                Ask me about phishing, passwords, QR attacks, or email safety.
+            </div>
+        </div>
+        <div class="input-box">
+            <input type="text" id="chatbot-input" placeholder="Type your question...">
+            <button onclick="chatbotSend()">Send</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // Load saved theme on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.getElementById('setting-theme').value = savedTheme;
+        applyTheme(savedTheme);
+    });
+
+    // Apply theme immediately when selection changes
+    document.getElementById('setting-theme').addEventListener('change', function() {
+        const theme = this.value;
+        applyTheme(theme);
+        localStorage.setItem('theme', theme);
+    });
+
+    function applyTheme(theme) {
+        if (theme === 'light') {
+            document.body.style.background = '#f1f5f9';
+            document.body.style.color = '#0f172a';
+            document.querySelector('header').style.background = '#e2e8f0';
+            document.querySelector('footer').style.background = '#cbd5e1';
+            
+            // Update sections
+            document.querySelectorAll('section').forEach(section => {
+                section.style.background = '#e2e8f0';
+            });
+            
+            // Update form inputs
+            document.querySelectorAll('.form-group input, .form-group select').forEach(input => {
+                input.style.background = '#f8fafc';
+                input.style.color = '#0f172a';
+                input.style.borderColor = '#94a3b8';
+            });
+        } else {
+            // Dark mode (default)
+            document.body.style.background = '#0f172a';
+            document.body.style.color = 'white';
+            document.querySelector('header').style.background = '#020617';
+            document.querySelector('footer').style.background = 'black';
+            
+            // Update sections
+            document.querySelectorAll('section').forEach(section => {
+                section.style.background = '#020617';
+            });
+            
+            // Update form inputs
+            document.querySelectorAll('.form-group input, .form-group select').forEach(input => {
+                input.style.background = '#0f172a';
+                input.style.color = 'white';
+                input.style.borderColor = '#475569';
+            });
+        }
+    }
+
+    function saveSettings() {
+        const theme = document.getElementById('setting-theme').value;
+        const notifications = document.getElementById('setting-notifications').checked;
+        const privacy = document.getElementById('setting-privacy').checked;
+        
+        localStorage.setItem('theme', theme);
+        localStorage.setItem('notifications', notifications);
+        localStorage.setItem('privacy', privacy);
+        
+        alert('Settings saved successfully!');
+    }
+</script>
+</body>
+</html>

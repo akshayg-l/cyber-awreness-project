@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber News - Cyber Security Awareness</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chatbot-styles.css">
+    <link rel="stylesheet" href="news.css">
+</head>
+<body>
+
+<header>
+    <h1>Cyber Security Awareness</h1>
+    <p>Stay Safe • Stay Secure • Stay Smart</p>
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="lab.html">Mini Lab</a>
+        <a href="news.html" class="active">News</a>
+    </nav>
+<button class="hamburger-btn" onclick="toggleHamburger()" title="Menu">☰</button>
+    <div class="hamburger-menu" id="hamburgerMenu">
+      <a href="setting.html" class="hamburger-item">⚙️ Settings</a>
+      <a href="#" onclick="toggleTheme()" class="hamburger-item">🌙 Theme</a>
+      <a href="#" onclick="handleProfileClick(event)" class="hamburger-item">👤 Profile</a>
+    </div>
+
+</header>
+
+<section class="news-container">
+    <h2>📰 Cyber Security News</h2>
+    <p class="news-intro">Stay updated with the latest cybersecurity threats and tips!</p>
+    
+    <!-- News Slider -->
+    <div class="news-slider">
+        <div class="slider-container">
+            <div class="slide">
+                <div class="slide-content">
+                    <span class="slide-category">Featured</span>
+                    <h3>Stay Tuned for Latest Updates</h3>
+                    <p>Exciting cybersecurity content coming soon!</p>
+                </div>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <span class="slider-dot active"></span>
+            <span class="slider-dot"></span>
+            <span class="slider-dot"></span>
+        </div>
+    </div>
+   <div id="news-grid" class="news-grid">
+    <!-- News will be loaded dynamically from API -->
+</div> 
+    
+</section>
+
+<footer>
+    <p>© 2026 Cyber Security Awareness Project</p>
+</footer>
+
+<a href="#" onclick="toggleChatbot()" class="chatbot-icon-fixed" title="AI Assistant">🤖</a>
+
+<div id="chatbot-popup" class="chatbot-popup" style="display: none;">
+    <div class="chatbox">
+        <div class="header">
+            <span>🤖 Cyber Awareness Bot</span>
+            <span onclick="toggleChatbot()" style="cursor: pointer; float: right;">✕</span>
+        </div>
+        <div class="messages" id="chatbot-messages">
+            <div class="msg bot">
+                Hello 👋 I'm your Cyber Awareness Assistant.<br>
+                Ask me about phishing, passwords, QR attacks, or email safety.
+            </div>
+        </div>
+        <div class="input-box">
+            <input type="text" id="chatbot-input" placeholder="Type your question...">
+            <button onclick="chatbotSend()">Send</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script src="news.js"></script>
+</body>
+</html>

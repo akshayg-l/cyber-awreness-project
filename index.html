@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cyber Security Awareness</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chatbot-styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Cyber Security Awareness</h1>
+    <p>Stay Safe • Stay Secure • Stay Smart</p>
+    <nav class="main-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="lab.html">Mini Lab</a>
+        <a href="attack-simulator.html">Attack Simulator</a>
+        <a href="news.html">News</a>
+    </nav>
+<button class="hamburger-btn" onclick="toggleHamburger()" title="Menu">☰</button>
+    <div class="hamburger-menu" id="hamburgerMenu">
+      <a href="setting.html" class="hamburger-item">⚙️ Settings</a>
+      <a href="#" onclick="toggleTheme()" class="hamburger-item">🌙 Theme</a>
+      <a href="#" onclick="handleProfileClick(event)" class="hamburger-item">👤 Profile</a>
+      <a href="login.html" class="hamburger-item">Login</a>
+      <a href="signup.html" class="hamburger-item">Sign Up</a>
+    </div>
+</header>
+
+<!-- Featured Security Slider -->
+<section class="news-slider">
+    <div class="slider-container">
+        <div class="slide active">
+            <div class="slide-content">
+                <div class="slide-category">🔐 Password Security</div>
+                <h3>Strong Passwords Save Lives</h3>
+                <p>Use 12+ characters with uppercase, lowercase, numbers, symbols. Never reuse passwords across sites.</p>
+                <a href="password-safety.html" class="read-more">Learn Password Best Practices</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-category">🎣 Phishing Defense</div>
+                <h3>Spot Phishing in Seconds</h3>
+                <p>Check sender email, hover links before clicking, verify URLs. Real banks never ask for OTP via email.</p>
+                <a href="phishing.html" class="read-more">Phishing Attack Simulator</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-category">🦠 Malware Protection</div>
+                <h3>Zero Malware Downloads</h3>
+                <p>Download from official sites only. Enable antivirus real-time scanning. Update software weekly.</p>
+                <a href="malware.html" class="read-more">Malware Analysis Lab</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-category">🌐 Safe Browsing</div>
+                <h3>Internet Security Checklist</h3>
+                <p>HTTPS everywhere, 2FA enabled, VPN for public WiFi, regular updates, browser privacy extensions.</p>
+                <a href="quiz.html" class="read-more">Test Your Knowledge</a>
+            </div>
+        </div>
+    </div>
+    <div class="slider-controls">
+        <span class="slider-dot active" onclick="currentSlide(0)"></span>
+        <span class="slider-dot" onclick="currentSlide(1)"></span>
+        <span class="slider-dot" onclick="currentSlide(2)"></span>
+        <span class="slider-dot" onclick="currentSlide(3)"></span>
+    </div>
+</section>
+
+<section>
+    <h2>🔐 Password Safety</h2>
+    <p>Use strong passwords with uppercase, lowercase, numbers, and symbols.</p>
+    <button class="check-btn" onclick="window.location.href='password-safety.html'">Check</button>
+</section>
+
+<section>
+    <h2>🎣 Phishing Attacks</h2>
+    <p>Never click unknown links or share OTPs through email or messages.</p>
+    <button class="check-btn" onclick="window.location.href='phishing.html'">Check</button>
+</section>
+
+<section>
+    <h2>🦠 Malware</h2>
+    <p>Install software only from trusted sources and use antivirus tools.</p>
+    <button class="check-btn" onclick="window.location.href='malware.html'">Check</button>
+</section>
+
+<section>
+    <h2>🌐 Safe Internet Practices</h2>
+    <ul>
+        <li>Use HTTPS websites</li>
+        <li>Enable 2-factor authentication</li>
+        <li>Update your system regularly</li>
+    </ul>
+</section>
+
+<footer>
+    <p>© 2026 Cyber Security Awareness Project</p>
+</footer>
+
+<!-- Chatbot Fixed Icon (Bottom Left) -->
+<a href="#" onclick="toggleChatbot()" class="chatbot-icon-fixed" title="AI Assistant">🤖</a>
+
+<!-- Chatbot Popup -->
+<div id="chatbot-popup" class="chatbot-popup" style="display: none;">
+    <div class="chatbox">
+        <div class="header">
+            <span>🤖 Cyber Awareness Bot</span>
+            <span onclick="toggleChatbot()" style="cursor: pointer; float: right;">✕</span>
+        </div>
+        <div class="messages" id="chatbot-messages">
+            <div class="msg bot">
+                Hello 👋 I'm your Cyber Awareness Assistant.<br>
+                Ask me about phishing, passwords, QR attacks, or email safety.
+            </div>
+        </div>
+        <div class="input-box">
+            <input type="text" id="chatbot-input" placeholder="Type your question...">
+            <button onclick="chatbotSend()">Send</button>
+        </div>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

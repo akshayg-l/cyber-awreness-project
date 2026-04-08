@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Attack Simulator - Cyber Security Awareness</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="attack-simulator.css">
+</head>
+<body>
+
+<header>
+    <h1>Cyber Security Awareness</h1>
+    <p>Stay Safe • Stay Secure • Stay Smart</p>
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="lab.html">Mini Lab</a>
+        <a href="attack-simulator.html" class="active">Attack Simulator</a>
+    </nav>
+    <div class="header-profile">
+        <a href="setting.html" class="settings-icon" title="Settings">⚙️</a>
+        <a href="#" onclick="toggleTheme()" class="theme-toggle" title="Toggle Theme">🌙</a>
+        <a href="#" onclick="handleProfileClick(event)" class="profile-icon" title="Profile">👤</a>
+    </div>
+</header>
+
+<section class="simulator-container">
+    <h2>🎯 Cyber Attack Simulator</h2>
+    <p class="simulator-intro">Learn to identify cyber attacks through interactive simulations!</p>
+    
+    <!-- Cyber Score Stats -->
+    <div id="attack-sim-stats" class="attack-sim-stats"></div>
+
+    <!-- Simulator Tabs -->
+    <div class="sim-tabs">
+        <button type="button" class="sim-tab active" onclick="openSim('email')">📧 Phishing Email</button>
+        <button type="button" class="sim-tab" onclick="openSim('inbox')">📬 Email Inbox</button>
+        <button type="button" class="sim-tab" onclick="openSim('login')">🔐 Fake Login Detection</button>
+        <button type="button" class="sim-tab" onclick="openSim('wifi')">📶 WiFi Security</button>
+        <button type="button" class="sim-tab" onclick="openSim('url')">🔗 URL Checker</button>
+    </div>
+
+    <!-- ================= EMAIL PHISHING SIMULATION ================= -->
+    <div id="email-sim" class="sim-section">
+        <h3>📧 Phishing Email Simulation</h3>
+        <p class="sim-description">Click on the suspicious elements in this email that indicate it's a phishing attempt.</p>
+        
+        <div class="phishing-email">
+            <div class="email-header">
+                <p><strong>From:</strong> <span class="clue" onclick="findClue(this)">security@paypa1-support.com</span></p>
+                <p><strong>To:</strong> you@example.com</p>
+                <p><strong>Subject:</strong> <span class="clue" onclick="findClue(this)">⚠️ URGENT: Your Account Will Be Locked!</span></p>
+            </div>
+            <div class="email-body">
+                <p>Dear Valued Customer,</p>
+                <p>We have detected unusual activity on your account. Your account will be <span class="clue" onclick="findClue(this)">permanently locked within 24 hours</span> if you don't verify your information.</p>
+                <p>Click here to verify your account: <span class="clue" onclick="findClue(this)">http://paypa1-secure.tk/verify</span></p>
+                <p><span class="clue" onclick="findClue(this)">Act now or lose access forever!</span></p>
+                <p>Thank you,<br>Paypal Security Team</p>
+            </div>
+        </div>
+
+        <div class="sim-actions">
+            <button type="button" class="check-btn" onclick="checkEmail()">Check Answer</button>
+            <button type="button" class="reset-btn" onclick="resetEmail()">Reset</button>
+        </div>
+
+        <div id="email-result" class="sim-result"></div>
+    </div>
+
+    <!-- ================= FAKE EMAIL INBOX SIMULATOR ================= -->
+    <div id="inbox-sim" class="sim-section" style="display:none;">
+        <h3>📬 Fake Email Inbox Simulator</h3>
+        <p class="sim-description">Investigate this inbox and identify which emails are phishing attempts or safe.</p>
+        
+        <div class="email-inbox-container">
+            <!-- Gmail-like Inbox Header -->
+            <div class="inbox-header">
+                <div class="inbox-toolbar">
+                    <button class="toolbar-btn" title="Delete">🗑️</button>
+                    <button class="toolbar-btn" title="Mark as spam">⚠️</button>
+                    <button class="toolbar-btn" title="Move to">📁</button>
+                    <button class="toolbar-btn" title="Refresh">🔄</button>
+                </div>
+                <div class="inbox-search">
+                    <input type="text" placeholder="Search emails...">
+                </div>
+            </div>
+            
+            <!-- Email List -->
+            <div class="email-list">
+                <!-- Email 1 - PHISHING -->
+                <div class="email-item phishing" onclick="openInboxEmail(0)">
+                    <div class="email-checkbox">
+                        <input type="checkbox">
+                    </div>
+                    <div class="email-star">⭐</div>
+                    <div class="email-sender sender-suspicious">PayPal Security</div>
+                    <div class="email-subject subject-suspicious">⚠️ Urgent: Your account has been limited!</div>
+                    <div class="email-preview">Dear Customer, We have noticed unusual...</div>
+                    <div class="email-time">10:23 AM</div>
+                </div>
+                
+                <!-- Email 2 - SAFE -->
+                <div class="email-item safe" onclick="openInboxEmail(1)">
+                    <div class="email-checkbox">
+                        <input type="checkbox">
+                    </div>
+                    <div class="email-star">⭐</div>
+                    <div class="email-sender sender-safe">Amazon.com</div>
+                    <div class="email-subject subject-safe">Your order #123-4567890 has shipped</div>
+                    <div class="email-preview">Your package is on its way! Track your...</div>
+                    <div class="email-time">Yesterday</div>
+                </div>
+                
+                <!-- Email 3 - PHISHING -->
+                <div class="email-item phishing" onclick="openInboxEmail(2)">
+                    <div class="email-checkbox">
+                        <input type="checkbox">
+                    </div>
+                    <div class="email-star">☆</div>
+                    <div class="email-sender sender-suspicious">Netflix Billing</div>
+                    <div class="email-subject subject-suspicious">⚠️ Payment failed - Update now</div>
+                    <div class="email-preview">We couldn't process your payment. Click...</div>
+                    <div class="email-time">Yesterday</div>
+                </div>
+                
+                <!-- Email 4 - SAFE -->
+                <div class="email-item safe" onclick="openInboxEmail(3)">
+                    <div class="email-checkbox">
+                        <input type="checkbox">
+                    </div>
+                    <div class="email-star">⭐</div>
+                    <div class="email-sender sender-safe">GitHub</div>
+                    <div class="email-subject subject-safe">[GitHub] A new device has accessed your account</div>
+                    <div class="email-preview">We noticed a new sign-in to your GitHub...</div>
+                    <div class="email-time">2 days ago</div>
+                </div>
+                
+                <!-- Email 5 - PHISHING -->
+                <div class="email-item phishing" onclick="openInboxEmail(4)">
+                    <div class="email-checkbox">
+                        <input type="checkbox">
+                    </div>
+                    <div class="email-star">☆</div>
+                    <div class="email-sender sender-suspicious">Bank of America</div>
+                    <div class="email-subject subject-suspicious">🔴 Verify Your Identity Immediately</div>
+                    <div class="email-preview">Your account has been compromised. Click...</div>
+                    <div class="email-time">3 days ago</div>
+                </div>
+                
+                <!-- Email 6 - SAFE -->
+                <div class="email-item safe" onclick="openInboxEmail(5)">
+                    <div class="email-checkbox">
+                        <input type="checkbox">
+                    </div>
+                    <div class="email-star">☆</div>
+                    <div class="email-sender sender-safe">LinkedIn</div>
+                    <div class="email-subject subject-safe">You appeared in 15 searches this week</div>
+                    <div class="email-preview">See who's looking at your profile and...</div>
+                    <div class="email-time">1 week ago</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Email Detail View -->
+        <div id="inbox-email-detail" class="inbox-email-detail" style="display:none;">
+            <div class="detail-header">
+                <button class="back-btn" onclick="closeInboxEmail()">← Back to Inbox</button>
+                <button class="report-btn" onclick="reportPhishing()">🚩 Report as Phishing</button>
+                <button class="safe-btn" onclick="markAsSafe()">✅ Mark as Safe</button>
+            </div>
+            <div id="inbox-email-content" class="detail-content"></div>
+        </div>
+        
+        <!-- Inbox Results -->
+        <div class="inbox-controls">
+            <button type="button" class="check-btn" onclick="checkInbox()">Submit Analysis</button>
+            <button type="button" class="reset-btn" onclick="resetInbox()">Reset Inbox</button>
+        </div>
+        
+        <div id="inbox-result" class="sim-result"></div>
+        
+        <div class="inbox-tips">
+            <h4>🔍 How to Identify Phishing Emails:</h4>
+            <ul>
+                <li><strong>Check the sender address</strong> - Look for misspellings (e.g., paypa1.com instead of paypal.com)</li>
+                <li><strong>Look for urgency</strong> - Phishing emails often create panic ("Your account will be closed!")</li>
+                <li><strong>Check links</strong> - Hover over links to see the actual URL</li>
+                <li><strong>Generic greetings</strong> - "Dear Customer" instead of your name</li>
+                <li><strong>Requests for personal info</strong> - Legitimate companies rarely ask for passwords</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ================= FAKE LOGIN PAGE SIMULATION ================= -->
+    <div id="login-sim" class="sim-section" style="display:none;">
+        <h3>🔐 Fake Login Page Detection</h3>
+        <p class="sim-description">Look at this simulated login page and find the suspicious elements. Click on them!</p>
+        
+        <div class="fake-login-page">
+            <div class="browser-bar">
+                <span class="url-display">http://facebook-login-security.xyz/login</span>
+            </div>
+            <div class="login-form">
+                <div class="fake-logo clue" onclick="findClue(this)">f</div>
+                <h4>Log In to Facebook</h4>
+                <input type="text" placeholder="Email or phone number" class="fake-input">
+                <input type="password" placeholder="Password" class="fake-input">
+                <button class="fake-login-btn">Log In</button>
+                <a href="#" class="fake-link clue" onclick="findClue(this)">Forgotten password?</a>
+                <a href="#" class="fake-link">Create new account</a>
+            </div>
+        </div>
+
+        <div class="sim-actions">
+            <button type="button" class="check-btn" onclick="checkLogin()">Check Answer</button>
+            <button type="button" class="reset-btn" onclick="resetLogin()">Reset</button>
+        </div>
+
+        <div id="login-result" class="sim-result"></div>
+    </div>
+
+    <!-- ================= URL CHECKER SIMULATION ================= -->
+    <div id="url-sim" class="sim-section" style="display:none;">
+        <h3>🔗 Suspicious URL Checker</h3>
+        <p class="sim-description">Enter a URL to analyze if it's safe or potentially dangerous.</p>
+        
+        <div class="url-checker">
+            <div class="url-input-wrapper">
+                <input type="text" id="url-input" placeholder="Enter URL (e.g., http://amazon-verify.com)">
+                <button type="button" class="check-url-btn" onclick="checkURL()">Analyze URL</button>
+            </div>
+        </div>
+
+        <div id="url-result" class="sim-result"></div>
+
+        <div class="url-tips">
+            <h4>🔍 Red Flags to Watch For:</h4>
+            <ul>
+                <li><strong>HTTP instead of HTTPS</strong> - Not encrypted</li>
+                <li><strong>Typosquatting</strong> - "amaz0n.com" instead of "amazon.com"</li>
+                <li><strong>Suspicious TLDs</strong> - .xyz, .tk, .ml often used by scammers</li>
+                <li><strong>Excessive subdomains</strong> - "secure.bank.login.com"</li>
+                <li><strong>Numbers in domain</strong> - "facebook123.com"</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ================= WIFI SECURITY SIMULATION ================= -->
+    <div id="wifi-sim" class="sim-section" style="display:none;">
+        <h3>📶 Public WiFi Security Challenge</h3>
+        <p class="sim-description">Learn about WiFi security risks and identify safe networks!</p>
+        
+        <!-- WiFi Scenario Selection -->
+        <div class="wifi-scenarios">
+            <button type="button" class="scenario-btn active" onclick="openWifiScenario('network')">🔍 Network Scanner</button>
+            <button type="button" class="scenario-btn" onclick="openWifiScenario('password')">🔐 Password Challenge</button>
+            <button type="button" class="scenario-btn" onclick="openWifiScenario('mitm')">🕵️ MITM Attack</button>
+            <button type="button" class="scenario-btn" onclick="openWifiScenario('packet')">📦 Packet Sniffing</button>
+        </div>
+
+        <!-- Scenario 1: Network Scanner -->
+        <div id="wifi-network" class="wifi-scenario">
+            <h4>🌐 Available WiFi Networks</h4>
+            <p class="sim-subdesc">Click on the network to analyze its security level:</p>
+            
+            <div class="wifi-network-list">
+                <div class="wifi-network-card" onclick="analyzeNetwork('free', this)">
+                    <div class="network-icon">📡</div>
+                    <div class="network-info">
+                        <div class="network-name">Free_Cafe_WiFi</div>
+                        <div class="network-signal">Signal: ████████░░ 80%</div>
+                    </div>
+                    <div class="security-badge open">OPEN</div>
+                </div>
+                
+                <div class="wifi-network-card" onclick="analyzeNetwork('fake', this)">
+                    <div class="network-icon">📡</div>
+                    <div class="network-info">
+                        <div class="network-name">Starbucks_WiFi_Free</div>
+                        <div class="network-signal">Signal: ██████████ 100%</div>
+                    </div>
+                    <div class="security-badge secured">WPA2</div>
+                </div>
+                
+                <div class="wifi-network-card safe" onclick="analyzeNetwork('official', this)">
+                    <div class="network-icon">📡</div>
+                    <div class="network-info">
+                        <div class="network-name">CafeOfficial_WiFi 🔒</div>
+                        <div class="network-signal">Signal: ████████░░ 75%</div>
+                    </div>
+                    <div class="security-badge secure">WPA3</div>
+                </div>
+                
+                <div class="wifi-network-card" onclick="analyzeNetwork('mobile', this)">
+                    <div class="network-icon">📱</div>
+                    <div class="network-info">
+                        <div class="network-name">iPhone (Your Device)</div>
+                        <div class="network-signal">Personal Hotspot</div>
+                    </div>
+                    <div class="security-badge secure">WPA3</div>
+                </div>
+            </div>
+
+            <div id="network-analysis" class="sim-result"></div>
+        </div>
+
+        <!-- Scenario 2: Password Challenge -->
+        <div id="wifi-password" class="wifi-scenario" style="display:none;">
+            <h4>🔐 WiFi Password Challenge</h4>
+            <p class="sim-subdesc">Can you identify which network is safe to connect to?</p>
+            
+            <div class="password-challenge">
+                <div class="challenge-scenario">
+                    <div class="scenario-icon">☕</div>
+                    <div class="scenario-text">
+                        <p><strong>You're at a coffee shop</strong> and want to use the internet. You see these networks:</p>
+                    </div>
+                </div>
+                
+                <div class="password-options">
+                    <div class="password-option" onclick="checkPasswordChoice('wrong1')">
+                        <span class="option-icon">📶</span>
+                        <span class="option-name">Free WiFi</span>
+                        <span class="option-status">No Password</span>
+                    </div>
+                    
+                    <div class="password-option" onclick="checkPasswordChoice('wrong2')">
+                        <span class="option-icon">📶</span>
+                        <span class="option-name">CoffeeShop_Secure</span>
+                        <span class="option-status">Password: "coffee123"</span>
+                    </div>
+                    
+                    <div class="password-option" onclick="checkPasswordChoice('correct')">
+                        <span class="option-icon">📶</span>
+                        <span class="option-name">CafeOfficial_WiFi</span>
+                        <span class="option-status">Ask Staff for Password</span>
+                    </div>
+                    
+                    <div class="password-option" onclick="checkPasswordChoice('wrong3')">
+                        <span class="option-icon">📶</span>
+                        <span class="option-name">Starbucks_Guest</span>
+                        <span class="option-status">Password: "welcome"</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="password-result" class="sim-result"></div>
+        </div>
+
+        <!-- Scenario 3: MITM Attack -->
+        <div id="wifi-mitm" class="wifi-scenario" style="display:none;">
+            <h4>🕵️ Man-in-the-Middle Attack Simulation</h4>
+            <p class="sim-subdesc">Watch how an attacker can intercept your data on public WiFi!</p>
+            
+            <div class="mitm-visualization">
+                <div class="mitm-diagram">
+                    <div class="mitm-device user-device">
+                        <div class="device-icon">💻</div>
+                        <div class="device-label">Your Device</div>
+                    </div>
+                    
+                    <div class="mitm-arrow arrow-to-attacker">
+                        <span class="arrow-label">Data (Unencrypted)</span>
+                        <span class="arrow">⬅️ ➡️</span>
+                    </div>
+                    
+                    <div class="mitm-device attacker-device">
+                        <div class="device-icon">😈</div>
+                        <div class="device-label">Attacker</div>
+                        <div class="capture-badge">Capturing Data!</div>
+                    </div>
+                    
+                    <div class="mitm-arrow arrow-to-internet">
+                        <span class="arrow-label">Forwarded Data</span>
+                        <span class="arrow">⬅️ ➡️</span>
+                    </div>
+                    
+                    <div class="mitm-device internet-device">
+                        <div class="device-icon">🌐</div>
+                        <div class="device-label">Internet</div>
+                    </div>
+                </div>
+                
+                <div class="captured-data-panel">
+                    <h5>📊 Live Data Being Captured</h5>
+                    <div id="captured-packets" class="captured-packets">
+                        <div class="packet waiting">Waiting for connection...</div>
+                    </div>
+                </div>
+                
+                <div class="mitm-controls">
+                    <button type="button" class="action-btn connect-btn" onclick="startMitmAttack()">🔌 Connect to Free WiFi</button>
+                    <button type="button" class="action-btn danger-btn" onclick="stopMitmAttack()" disabled>🛑 Disconnect</button>
+                </div>
+                
+                <div id="mitm-result" class="sim-result"></div>
+            </div>
+        </div>
+
+        <!-- Scenario 4: Packet Sniffing -->
+        <div id="wifi-packet" class="wifi-scenario" style="display:none;">
+            <h4>📦 Packet Sniffing Demo</h4>
+            <p class="sim-subdesc">See what information is visible when using unsecured WiFi!</p>
+            
+            <div class="packet-demo">
+                <div class="activity-monitor">
+                    <div class="monitor-header">
+                        <span class="monitor-title">🌐 Network Traffic Monitor</span>
+                        <span class="monitor-status">● LIVE</span>
+                    </div>
+                    <div id="packet-monitor" class="monitor-content">
+                        <div class="packet-line waiting">Waiting for network activity...</div>
+                    </div>
+                </div>
+                
+                <div class="packet-info">
+                    <h5>🔓 What Attackers Can See:</h5>
+                    <div class="info-grid">
+                        <div class="info-card dangerous">
+                            <span class="info-icon">📧</span>
+                            <span class="info-label">Emails</span>
+                            <span class="info-status">EXPOSED</span>
+                        </div>
+                        <div class="info-card dangerous">
+                            <span class="info-icon">🔑</span>
+                            <span class="info-label">Passwords</span>
+                            <span class="info-status">VISIBLE</span>
+                        </div>
+                        <div class="info-card warning">
+                            <span class="info-icon">💳</span>
+                            <span class="info-label">Credit Cards</span>
+                            <span class="info-status">INTERCEPTED</span>
+                        </div>
+                        <div class="info-card safe">
+                            <span class="info-icon">🔒</span>
+                            <span class="info-label">HTTPS Sites</span>
+                            <span class="info-status">ENCRYPTED</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="demo-controls">
+                    <button type="button" class="action-btn" onclick="startPacketDemo()">▶️ Start Demo</button>
+                    <button type="button" class="action-btn" onclick="stopPacketDemo()">⏹️ Stop</button>
+                    <button type="button" class="action-btn" onclick="useVPN()">🛡️ Use VPN (Secure)</button>
+                </div>
+                
+                <div id="packet-result" class="sim-result"></div>
+            </div>
+        </div>
+
+        <!-- WiFi Security Tips -->
+        <div class="wifi-tips">
+            <h4>🔐 WiFi Security Best Practices:</h4>
+            <ul>
+                <li><strong>Use Official Networks:</strong> Always ask staff for the correct network name</li>
+                <li><strong>Avoid "Free" Networks:</strong> Attackers create fake "Free WiFi" hotspots</li>
+                <li><strong>Look for WPA3/WPA2:</strong> Avoid WEP and open networks</li>
+                <li><strong>Use VPN:</strong> Encrypt your connection on public WiFi</li>
+                <li><strong>Disable Auto-Connect:</strong> Turn off automatic WiFi connections</li>
+                <li><strong>Use HTTPS:</strong> Only visit secure websites</li>
+                <li><strong>Mobile Hotspot:</strong> Consider using your phone's data instead</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Cyber Security Awareness Project</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="quiz-history.js"></script>
+<script src="attack-simulator.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Cyber Security Awareness</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chatbot-styles.css">
+
+    <style>
+        .math-captcha {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+        }
+        .math-input {
+            font-size: 1.1em;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Cyber Security Awareness</h1>
+    <p>Stay Safe • Stay Secure • Stay Smart</p>
+</header>
+
+<section class="login-section">
+    <h2>🔐 Login</h2>
+
+    <form class="login-form" id="login-form">
+
+        <div class="form-group">
+            <label for="username">Username or Email:</label>
+            <input type="text" id="username" name="username" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <div class="password-wrapper">
+                <input type="password" id="password" name="password" required autocomplete="current-password">
+                <span class="toggle-password" onclick="togglePassword('password')">👁️</span>
+            </div>
+            <p class="forgot-password"><a href="forgot-password.html">Forgot Password?</a></p>
+        </div>
+
+        <!-- Math CAPTCHA -->
+        <div class="form-group">
+        <div id="math-question" class="math-captcha">Loading math challenge...</div>\n            <button type="button" onclick="loadMathCaptcha()" style="margin-left: 10px; padding: 5px 10px; font-size: 0.8em; background: #f0f0f0; border: 1px solid #ddd; border-radius: 4px; cursor: pointer;">🔄 Refresh</button>\n            <input type="number" id="captchaAnswer" name="captchaAnswer" class="math-input" placeholder="Enter answer" required>\n            <small style="color: #666; font-size: 0.8em;">🤖 Protected by Math CAPTCHA + AI Bot Detection</small>\n        </div>
+
+        <!-- Bot detection hidden field -->
+        <input type="hidden" id="behavior-data" name="behaviorData" value="">        </div>
+
+        <button type="submit" class="login-btn">Login 🔐</button>
+
+    </form>
+
+    <p class="signup-link">Don't have an account? <a href="signup.html">Sign up here</a></p>
+    <p class="profile-link"><a href="profile.html">View Profile</a></p>
+
+</section>
+
+<footer>
+    <p>© 2026 Cyber Security Awareness Project</p>
+</footer>
+
+<!-- Chatbot Fixed Icon -->
+<a href="#" onclick="toggleChatbot()" class="chatbot-icon-fixed" title="AI Assistant">🤖</a>
+
+<!-- Chatbot Popup -->
+<div id="chatbot-popup" class="chatbot-popup" style="display: none;">
+    <div class="chatbox">
+        <div class="header">
+            <span>🤖 Cyber Awareness Bot</span>
+            <span onclick="toggleChatbot()" style="cursor:pointer;float:right;">✕</span>
+        </div>
+
+        <div class="messages" id="chatbot-messages">
+            <div class="msg bot">
+                Hello 👋 I'm your Cyber Awareness Assistant.<br>
+                Ask me about phishing, passwords, QR attacks, or email safety.
+            </div>
+
+        <div class="input-box">
+            <input type="text" id="chatbot-input" placeholder="Type your question...">
+            <button onclick="chatbotSend()">Send</button>
+        </div>
+</div>
+
+<!-- Scripts -->
+<script src="behavior-tracker.js"></script>
+<script src="api.js"></script>
+<script src="script.js"></script>
+
+<script>
+async function loadMathCaptcha() {
+  try {
+    const response = await fetch('/api/captcha');
+    const data = await response.json();
+    document.getElementById('math-question').textContent = data.question;
+    // Store expected answer in session (handled server-side)
+  } catch (err) {
+    document.getElementById('math-question').textContent = 'Error loading CAPTCHA. Please refresh.';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  loadMathCaptcha();
+
+    if (window.behaviorTracker) {
+        window.behaviorTracker.init();
+    }
+
+    const loginForm = document.getElementById('login-form');
+
+    if (loginForm) {
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const captchaAnswer = document.getElementById('captchaAnswer').value;\n            const errorEl = document.querySelector('.error-message');\n            \n            // Load math CAPTCHA\n            await loadMathCaptcha();\n            \n            if (!captchaAnswer) {\n                alert('Please solve the math challenge');\n                return;\n            }
+            
+            // Get behavior data
+            let behaviorData = {};
+            if (window.behaviorTracker) {
+                behaviorData = window.behaviorTracker.collectData();
+            }
+            
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        usernameOrEmail: username, 
+                        password: password,
+                        captchaAnswer: captchaAnswer,
+                        behaviorData: behaviorData
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Store token and user info
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    // Check if admin - redirect to admin panel
+                    if (data.user && data.user.role === 'admin') {
+                        localStorage.setItem('adminToken', data.token);
+                        window.location.href = 'admin.html';
+                    } else {
+                        // Regular user - redirect to home
+                        window.location.href = 'index.html';
+                    }
+                } else {
+                    // Show error
+    if (errorEl) {\n                        errorEl.textContent = data.error || 'Login failed';\n                    } else {\n                        alert(data.error || 'Login failed');\n                    }\n                    // Reset math CAPTCHA\n                    loadMathCaptcha();\n                }
+            } catch (err) {
+                console.error('Login error:', err);
+                alert('Server error. Please try again.');\n                loadMathCaptcha();\n            }\n        });\n    }\n\n});
+</script>
+
+</body>
+</html>

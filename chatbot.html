@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Awareness Chatbot</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #020617;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.chatbox {
+    width: 380px;
+    background: #0f172a;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.header {
+    background: #020617;
+    color: #38bdf8;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+.messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    max-height: 400px;
+}
+.msg {
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    max-width: 85%;
+    word-wrap: break-word;
+}
+.user {
+    background: #38bdf8;
+    color: #020617;
+    align-self: flex-end;
+    margin-left: auto;
+}
+.bot {
+    background: #1e293b;
+    color: #e5e7eb;
+    align-self: flex-start;
+}
+.typing {
+    color: #9ca3af;
+    font-style: italic;
+}
+.input-box {
+    display: flex;
+    border-top: 1px solid #1e293b;
+}
+input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+    background: #0f172a;
+    color: white;
+}
+button {
+    padding: 10px 14px;
+    background: #38bdf8;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover {
+    background: #0ea5e9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chatbox">
+    <div class="header">🤖 Cyber Awareness Bot</div>
+    <div class="messages" id="chatbot-messages">
+        <div class="msg bot">
+            Hello! I'm your Cyber Awareness Assistant.<br><br>
+            I can help you learn about:<br>
+            • Phishing attacks<br>
+            • Password security<br>
+            • QR code safety<br>
+            • Email security<br>
+            • Malware protection<br>
+            • Safe browsing<br><br>
+            Just ask me anything about cybersecurity!
+        </div>
+    </div>
+    <div class="input-box">
+        <input type="text" id="chatbot-input" placeholder="Type your question..." onkeypress="handleEnter(event)">
+        <button onclick="chatbotSend()">Send</button>
+    </div>
+</div>
+
+<script>
+// ================= COMPREHENSIVE RULE-BASED KNOWLEDGE =================
+const chatbotRules = [
+    // Greetings
+    {
+        keywords: ["hello", "hi", "hey", "greetings", "howdy", "hiya"],
+        reply: "Hello! How can I help you with cybersecurity today?"
+    },
+    {
+        keywords: ["how are you", "how do you do", "what's up", "whats up"],
+        reply: "I'm doing great, thanks for asking! Ready to help you stay safe online. What would you like to know?"
+    },
+    {
+        keywords: ["bye", "goodbye", "see you", "later", "farewell"],
+        reply: "Goodbye! Stay safe online! 🛡️"
+    },
+    {
+        keywords: ["thanks", "thank you", "appreciate", "thx"],
+        reply: "You're welcome! Happy to help. Is there anything else you'd like to know about cybersecurity?"
+    },
+    
+    // Name
+    {
+        keywords: ["my name is", "i am", "i'm", "call me"],
+        reply: "Nice to meet you! I'll remember that. What would you like to learn about cybersecurity?"
+    },
+    
+    // Phishing
+    {
+        keywords: ["phishing", "phish", "fake email", "suspicious email"],
+        reply: "Phishing is a cyber attack where attackers try to trick you into revealing sensitive information. Here's what to look for:<br><br>" +
+               "🔴 <strong>Warning Signs:</strong><br>" +
+               "• Urgent or threatening language<br>" +
+               "• Suspicious sender addresses<br>" +
+               "• Generic greetings like 'Dear Customer'<br>" +
+               "• Requests for personal info<br>" +
+               "• Poor grammar & spelling<br><br>" +
+               "🛡️ <strong>Prevention Tips:</strong><br>" +
+               "• Don't click unknown links<br>" +
+               "• Verify sender identity<br>" +
+               "• When in doubt, contact the company directly"
+    },
+    
+    // Password
+    {
+        keywords: ["password", "passcode", "pin", "credential"],
+        reply: "Password security is crucial! Here are best practices:<br><br>" +
+               "🔐 <strong>Strong Password Tips:</strong><br>" +
+               "• Use at least 12 characters<br>" +
+               "• Mix uppercase & lowercase letters<br>" +
+               "• Include numbers and symbols<br>" +
+               "• Avoid personal info<br>" +
+               "• Don't reuse passwords<br><br>" +
+               "✅ <strong>Best Practice:</strong> Use a password manager to generate and store unique passwords!"
+    },
+    
+    // QR Code
+    {
+        keywords: ["qr", "qr code", "qrcode", "quick response"],
+        reply: "QR phishing (Quishing) is a growing threat! Here's how to stay safe:<br><br>" +
+               "⚠️ <strong>Risks:</strong><br>" +
+               "• Malicious links hidden in QR codes<br>" +
+               "• QR codes can lead to phishing sites<br>" +
+               "• Can install malware on your device<br><br>" +
+               "🛡️ <strong>Safety Tips:</strong><br>" +
+               "• Don't scan unknown QR codes<br>" +
+               "• Verify the source first<br>" +
+               "• Use your phone's built-in scanner<br>" +
+               "• Check URLs before visiting"
+    },
+    
+    // Email
+    {
+        keywords: ["email", "mail", "inbox", "e-mail"],
+        reply: "Email security is essential! Here's what to watch for:<br><br>" +
+               "📧 <strong>Red Flags:</strong><br>" +
+               "• Unexpected attachments<br>" +
+               "• Mismatched URLs<br>" +
+               "• Requests for sensitive data<br>" +
+               "• Too-good-to-be-true offers<br><br>" +
+               "🛡️ <strong>Best Practices:</strong><br>" +
+               "• Verify unexpected emails by calling<br>" +
+               "• Don't download unknown attachments<br>" +
+               "• Use email filtering<br>" +
+               "• Report suspicious emails"
+    },
+    
+    // Malware
+    {
+        keywords: ["malware", "virus", "trojan", "ransomware", "spyware", "malicious", "infection"],
+        reply: "Malware is malicious software designed to damage or gain unauthorized access. Here's the breakdown:<br><br>" +
+               "🦠 <strong>Types of Malware:</strong><br>" +
+               "• <strong>Virus:</strong> Self-replicating, spreads to other files<br>" +
+               "• <strong>Trojan:</strong> Disguises as legitimate software<br>" +
+               "• <strong>Ransomware:</strong> Encrypts files, demands payment<br>" +
+               "• <strong>Spyware:</strong> Secretly monitors your activity<br><br>" +
+               "🛡️ <strong>Protection:</strong><br>" +
+               "• Keep software updated<br>" +
+               "• Use antivirus software<br>" +
+               "• Don't download from unknown sources<br>" +
+               "• Be cautious with email attachments"
+    },
+    
+    // Safe Browsing
+    {
+        keywords: ["browse", "browsing", "website", "site", "url", "link", "safe"],
+        reply: "Safe browsing practices:<br><br>" +
+               "🌐 <strong>Check for Security:</strong><br>" +
+               "• Look for HTTPS (padlock icon)<br>" +
+               "• Verify the domain spelling<br>" +
+               "• Be wary of pop-ups<br>" +
+               "• Don't enable unnecessary plugins<br><br>" +
+               "🛡️ <strong>Best Practices:</strong><br>" +
+               "• Keep browser updated<br>" +
+               "• Use ad blockers cautiously<br>" +
+               "• Clear browser cache regularly<br>" +
+               "• Don't click on suspicious ads"
+    },
+    
+    // Social Engineering
+    {
+        keywords: ["social engineering", "pretexting", "baiting", "tailgating", "impersonation"],
+        reply: "Social engineering manipulates people into revealing confidential information. Here's what to know:<br><br>" +
+               "🎭 <strong>Common Tactics:</strong><br>" +
+               "• Posing as trusted contacts<br>" +
+               "• Creating false urgency<br>" +
+               "• Offering fake rewards<br>" +
+               "• Pretending to be IT support<br><br>" +
+               "🛡️ <strong>Defense:</strong><br>" +
+               "• Verify identities independently<br>" +
+               "• Don't let urgency override caution<br>" +
+               "• When in doubt, hang up/check directly"
+    },
+    
+    // Data Privacy
+    {
+        keywords: ["privacy", "personal data", "sensitive", "private", "information"],
+        reply: "Data privacy is more important than ever:<br><br>" +
+               "🔒 <strong>Protect Your Data:</strong><br>" +
+               "• Limit what you share online<br>" +
+               "• Use privacy settings on social media<br>" +
+               "• Be careful with public Wi-Fi<br>" +
+               "• Read privacy policies<br><br>" +
+               "✅ <strong>Best Practices:</strong><br>" +
+               "• Delete unused accounts<br>" +
+               "• Use encryption when possible<br>" +
+               "• Review app permissions regularly"
+    },
+    
+    // Two-Factor Authentication
+    {
+        keywords: ["2fa", "two-factor", "two factor", "authentication", "mfa", "multifactor", "otp"],
+        reply: "Two-Factor Authentication (2FA) adds an extra security layer:<br><br>" +
+               "🔐 <strong>What it does:</strong><br>" +
+               "Requires 2+ verification methods:<br>" +
+               "• Something you know (password)<br>" +
+               "• Something you have (phone)<br>" +
+               "• Something you are (fingerprint)<br><br>" +
+               "✅ <strong>Best 2FA Methods:</strong><br>" +
+               "• Authenticator apps (best)<br>" +
+               "• Hardware security keys<br>" +
+               "• Avoid SMS if possible (can be intercepted)"
+    },
+    
+    // Wi-Fi Security
+    {
+        keywords: ["wifi", "wi-fi", "wireless", "network", "hotspot"],
+        reply: "Wi-Fi security is crucial for staying safe:<br><br>" +
+               "📶 <strong>Risks:</strong><br>" +
+               "• Public Wi-Fi can be intercepted<br>" +
+               "• Evil twin attacks<br>" +
+               "• Unsecured networks<br><br>" +
+               "🛡️ <strong>Safety Tips:</strong><br>" +
+               "• Use VPN on public Wi-Fi<br>" +
+               "• Verify network names<br>" +
+               "• Disable auto-connect<br>" +
+               "• Use HTTPS always<br>" +
+               "• Avoid sensitive transactions on public networks"
+    },
+    
+    // Updates
+    {
+        keywords: ["update", "patch", "upgrade", "security update"],
+        reply: "Keeping software updated is critical for security:<br><br>" +
+               "🔧 <strong>Why Updates Matter:</strong><br>" +
+               "• Fix security vulnerabilities<br>" +
+               "• Protect against new threats<br>" +
+               "• Improve performance<br><br>" +
+               "✅ <strong>Best Practices:</strong><br>" +
+               "• Enable automatic updates<br>" +
+               "• Update immediately when available<br>" +
+               "• Don't ignore update reminders<br>" +
+               "• Update all devices, not just computers"
+    },
+    
+    // Mobile Security
+    {
+        keywords: ["mobile", "phone", "android", "iphone", "ios", "app", "smartphone"],
+        reply: "Mobile security is essential:<br><br>" +
+               "📱 <strong>Protection Tips:</strong><br>" +
+               "• Only install apps from official stores<br>" +
+               "• Check app permissions<br>" +
+               "• Enable Find My Device<br>" +
+               "• Use biometric/PIN lock<br><br>" +
+               "🛡️ <strong>Best Practices:</strong><br>" +
+               "• Keep OS updated<br>" +
+               "• Don't jailbreak/root your phone<br>" +
+               "• Be careful with app permissions<br>" +
+               "• Use reputable security apps"
+    },
+    
+    // Backup
+    {
+        keywords: ["backup", "restore", "recovery", "data loss"],
+        reply: "Backing up your data is crucial:<br><br>" +
+               "💾 <strong>Backup Strategies:</strong><br>" +
+               "• Follow 3-2-1 rule: 3 copies, 2 media types, 1 offsite<br>" +
+               "• Use cloud backup services<br>" +
+               "• Keep physical backups secure<br><br>" +
+               "✅ <strong>Best Practices:</strong><br>" +
+               "• Automate backups<br>" +
+               "• Test your backups regularly<br>" +
+               "• Encrypt sensitive backups<br>" +
+               "• Back up before major updates"
+    },
+    
+    // General help
+    {
+        keywords: ["help", "what can you do", "capabilities", "what do you know"],
+        reply: "I can help you with many cybersecurity topics! Just ask me about:<br><br>" +
+               "🔐 Password security<br>" +
+               "🎣 Phishing attacks<br>" +
+               "📱 Mobile security<br>" +
+               "📧 Email safety<br>" +
+               "🦠 Malware protection<br>" +
+               "🌐 Safe browsing<br>" +
+ Privacy               "🔒<br>" +
+               "📶 Wi-Fi security<br>" +
+               "💾 Data backup<br>" +
+               "And more! What would you like to know?"
+    },
+    
+    // Who are you
+    {
+        keywords: ["who are you", "what are you", "your name", "tell me about yourself"],
+        reply: "I'm your Cyber Awareness Assistant! I'm here to help you stay safe online by teaching you about:<br><br>" +
+               "🔐 Cybersecurity best practices<br>" +
+               "🎣 How to recognize phishing attempts<br>" +
+               "🔒 Protecting your privacy<br>" +
+               "💻 Safe browsing habits<br>" +
+               "📱 Mobile device security<br><br>" +
+               "Feel free to ask me any cybersecurity questions!"
+    },
+    
+    // Default responses
+    {
+        keywords: ["?", "what is", "how to", "how does", "why", "explain"],
+        reply: "That's a great question! I specialize in cybersecurity topics. Could you try asking about:<br><br>" +
+               "• Phishing, passwords, or malware<br>" +
+               "• Safe browsing or email security<br>" +
+               "• Wi-Fi or mobile security<br>" +
+               "• Privacy or data protection<br><br>" +
+               "Or feel free to ask me anything else!"
+    }
+];
+
+// User name memory
+let userName = null;
+
+// ================= RULE MATCH =================
+function getChatbotResponse(text) {
+    // Check for name first
+    const nameMatch = text.match(/(?:my name is|i am|i'm|call me)\s+(\w+)/i);
+    if (nameMatch) {
+        userName = nameMatch[1];
+        return `Nice to meet you, ${userName}! How can I help you with cybersecurity today?`;
+    }
+    
+    // Check for greetings
+    if (/\b(hello|hi|hey|howdy|hiya)\b/i.test(text)) {
+        const greeting = userName 
+            ? `Hello ${userName}! How can I help you with cybersecurity today?`
+            : "Hello! How can I help you with cybersecurity today?";
+        return greeting;
+    }
+    
+    // Check all rules
+    for (const rule of chatbotRules) {
+        for (const keyword of rule.keywords) {
+            if (text.includes(keyword)) {
+                return rule.reply;
+            }
+        }
+    }
+    
+    // Default fallback
+    return "I'm not sure I understand. I specialize in cybersecurity topics. Try asking about phishing, passwords, malware, safe browsing, or other security topics!";
+}
+
+// ================= CHAT LOGIC =================
+async function chatbotSend() {
+    const input = document.getElementById("chatbot-input");
+    const messages = document.getElementById("chatbot-messages");
+    const text = input.value.trim();
+    
+    if (!text) return;
+
+    // User message
+    const userMsg = document.createElement("div");
+    userMsg.className = "msg user";
+    userMsg.textContent = text;
+    messages.appendChild(userMsg);
+
+    input.value = "";
+    messages.scrollTop = messages.scrollHeight;
+
+    // Typing indicator
+    const typing = document.createElement("div");
+    typing.className = "msg bot typing";
+    typing.id = "typing-indicator";
+    typing.textContent = "Thinking...";
+    messages.appendChild(typing);
+    messages.scrollTop = messages.scrollHeight;
+
+    // Simulate thinking delay
+    setTimeout(() => {
+        removeTyping();
+        
+        // Get response from rule-based system
+        const response = getChatbotResponse(text.toLowerCase());
+        addBotMessage(response);
+    }, 500 + Math.random() * 500);
+}
+
+// ================= HELPERS =================
+function removeTyping() {
+    const typing = document.getElementById("typing-indicator");
+    if (typing) typing.remove();
+}
+
+function addBotMessage(text) {
+    const messages = document.getElementById("chatbot-messages");
+    const botMsg = document.createElement("div");
+    botMsg.className = "msg bot";
+    botMsg.innerHTML = text;
+    messages.appendChild(botMsg);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+// Handle Enter key
+function handleEnter(event) {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        chatbotSend();
+    }
+}
+
+</script>
+
+</body>
+</html>

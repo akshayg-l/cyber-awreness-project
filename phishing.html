@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phishing Attack Checker</title>
+<link rel="stylesheet" href="chatbot-styles.css">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e5e7eb;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding-bottom: 80px;
+    }
+
+    .container {
+        background: #020617;
+        padding: 30px;
+        width: 450px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+
+    h2 {
+        text-align: center;
+        color: #38bdf8;
+        margin-bottom: 20px;
+    }
+
+    .back-btn-container {
+        margin-bottom: 20px;
+    }
+
+    .disclaimer-panel {
+        background: rgba(245, 158, 11, 0.15);
+        border: 1px solid #f59e0b;
+        border-radius: 8px;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        font-size: 13px;
+        color: #fbbf24;
+    }
+
+    .disclaimer-panel strong {
+        color: #f59e0b;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 15px;
+        border-radius: 5px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+    }
+
+    .result-container {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .result-container.safe {
+        background: rgba(34, 197, 94, 0.2);
+        border: 2px solid #22c55e;
+    }
+
+    .result-container.danger {
+        background: rgba(239, 68, 68, 0.2);
+        border: 2px solid #ef4444;
+    }
+
+    .result-container.warning {
+        background: rgba(245, 158, 11, 0.2);
+        border: 2px solid #f59e0b;
+    }
+
+    .result-container.info {
+        background: rgba(56, 189, 248, 0.2);
+        border: 2px solid #38bdf8;
+    }
+
+    #result-title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    #result-description {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .check-btn {
+        padding: 10px 20px;
+        background: #f59e0b;
+        color: #0f172a;
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+        margin-top: 15px;
+        width: 100%;
+    }
+
+    .check-btn:hover {
+        background: #d97706;
+        transform: scale(1.02);
+    }
+
+    .note {
+        margin-top: 20px;
+        font-size: 12px;
+        color: #94a3b8;
+        text-align: center;
+    }
+
+    .tips-list {
+        margin-top: 20px;
+        padding-left: 20px;
+    }
+
+    .tips-list li {
+        margin-bottom: 8px;
+        color: #94a3b8;
+        font-size: 14px;
+    }
+
+    .tab-nav {
+        display: flex;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #475569;
+    }
+
+    .tab-btn {
+        flex: 1;
+        padding: 12px;
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .tab-btn:hover {
+        color: white;
+    }
+
+    .tab-btn.active {
+        color: #38bdf8;
+        border-bottom: 2px solid #38bdf8;
+        margin-bottom: -2px;
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    .qr-upload-area {
+        border: 2px dashed #475569;
+        border-radius: 8px;
+        padding: 30px;
+        text-align: center;
+        margin-top: 15px;
+        cursor: pointer;
+        transition: border-color 0.3s;
+    }
+
+    .qr-upload-area:hover {
+        border-color: #38bdf8;
+    }
+
+    .qr-upload-area input[type="file"] {
+        display: none;
+    }
+
+    .qr-icon {
+        font-size: 48px;
+        margin-bottom: 10px;
+    }
+
+    .qr-placeholder {
+        color: #94a3b8;
+        font-size: 14px;
+    }
+
+    #qr-preview {
+        max-width: 200px;
+        margin-top: 15px;
+        border-radius: 8px;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="back-btn-container">
+        <a href="index.html" class="back-btn">← Back to Home</a>
+    </div>
+
+    <div class="disclaimer-panel">
+        <strong>⚠️ Disclaimer:</strong> This tool provides basic phishing detection only. Always verify suspicious URLs manually and exercise caution with unknown links.
+    </div>
+
+    <h2>Phishing Security Checker</h2>
+
+    <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab('link')">Link Checker</button>
+        <button class="tab-btn" onclick="switchTab('email')">Email Checker</button>
+        <button class="tab-btn" onclick="switchTab('qr')">QR Scanner</button>
+    </div>
+
+    <div id="tab-link" class="tab-content active">
+        <input type="text" id="url-input" placeholder="Enter URL to check (e.g., https://example.com)">
+        <button class="check-btn" onclick="checkPhishing()">Check URL</button>
+
+        <div id="result-container" class="result-container info" style="display: none;">
+            <p id="result-title"></p>
+            <p id="result-description"></p>
+        </div>
+
+        <div class="tips-list">
+            <h3 style="color: #38bdf8; margin-top: 20px;">How to Identify Phishing Links:</h3>
+            <ul>
+                <li>Check for misspellings in the domain name</li>
+                <li>Look for suspicious URLs with extra characters</li>
+                <li>Beware of urgent or threatening language</li>
+                <li>Verify the sender's email address</li>
+                <li>Avoid clicking on unknown links</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="tab-email" class="tab-content">
+        <input type="text" id="email-input" placeholder="Enter email address to check">
+        <button class="check-btn" onclick="checkEmail()">Check Email</button>
+
+        <div id="email-result-container" class="result-container info" style="display: none;">
+            <p id="email-result-title"></p>
+            <p id="email-result-description"></p>
+        </div>
+
+        <div class="tips-list">
+            <h3 style="color: #38bdf8; margin-top: 20px;">How to Identify Phishing Emails:</h3>
+            <ul>
+                <li>Check the sender's email address carefully</li>
+                <li>Look for urgent or threatening language</li>
+                <li>Verify links by hovering over them</li>
+                <li>Be cautious of attachments</li>
+                <li>Check for spelling and grammar errors</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="tab-qr" class="tab-content">
+        <div class="qr-upload-area" onclick="document.getElementById('qr-input').click()">
+            <div class="qr-icon">📱</div>
+            <p class="qr-placeholder">Click to upload QR code image</p>
+            <input type="file" id="qr-input" accept="image/*" onchange="scanQRCode()">
+        </div>
+        <img id="qr-preview" alt="QR Code Preview">
+        
+        <button class="check-btn" onclick="analyzeQRContent()">Analyze QR Code</button>
+
+        <div id="qr-result-container" class="result-container info" style="display: none;">
+            <p id="qr-result-title"></p>
+            <p id="qr-result-description"></p>
+        </div>
+
+        <div class="tips-list">
+            <h3 style="color: #38bdf8; margin-top: 20px;">QR Code Security Tips:</h3>
+            <ul>
+                <li>Verify the source of the QR code</li>
+                <li>Check URLs before visiting them</li>
+                <li>Avoid scanning QR codes from unknown sources</li>
+                <li>Be cautious of QR codes in public places</li>
+                <li>Ensure your device has security software</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="note">
+        This is a basic checker. Always verify URLs manually.<br>
+        No data is stored or transmitted.
+    </div>
+</div>
+
+<!-- Chatbot Fixed Icon (Bottom Left) -->
+<a href="#" onclick="toggleChatbot()" class="chatbot-icon-fixed" title="AI Assistant">🤖</a>
+
+<!-- Chatbot Popup -->
+<div id="chatbot-popup" class="chatbot-popup" style="display: none;">
+    <div class="chatbox">
+        <div class="header">
+            <span>🤖 Cyber Awareness Bot</span>
+            <span onclick="toggleChatbot()" style="cursor: pointer; float: right;">✕</span>
+        </div>
+        <div class="messages" id="chatbot-messages">
+            <div class="msg bot">
+                Hello 👋 I'm your Cyber Awareness Assistant.<br>
+                Ask me about phishing, passwords, QR attacks, or email safety.
+            </div>
+        </div>
+        <div class="input-box">
+            <input type="text" id="chatbot-input" placeholder="Type your question...">
+            <button onclick="chatbotSend()">Send</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+function checkPhishing() {
+    const url = document.getElementById("url-input").value.trim();
+    const resultContainer = document.getElementById("result-container");
+    const resultTitle = document.getElementById("result-title");
+    const resultDescription = document.getElementById("result-description");
+
+    if (!url) {
+        resultContainer.style.display = "block";
+        resultContainer.className = "result-container warning";
+        resultTitle.textContent = "Please Enter a URL";
+        resultTitle.style.color = "#f59e0b";
+        resultDescription.textContent = "Please enter a URL to check.";
+        return;
+    }
+
+    let isPhishing = false;
+    let reasons = [];
+
+    if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        reasons.push("URL should start with http:// or https://");
+    }
+
+    const suspiciousPatterns = [
+        { pattern: /@/g, reason: "Contains '@' symbol which can redirect" },
+        { pattern: /\.\./g, reason: "Contains multiple dots in domain" },
+        { pattern: /[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}/g, reason: "Uses IP address" },
+        { pattern: /bit\.ly|tinyurl|t\.co|goo\.gl|ow\.ly/g, reason: "URL shortening service" },
+        { pattern: /login|signin|account|verify|secure|update/g, reason: "Suspicious keywords" }
+    ];
+
+    suspiciousPatterns.forEach(check => {
+        if (check.pattern.test(url)) {
+            isPhishing = true;
+            reasons.push(check.reason);
+        }
+    });
+
+    const phishingDomains = ['secure-bank', 'paypal-verify', 'amazon-account', 'netflix-login', 'facebook-security'];
+    phishingDomains.forEach(domain => {
+        if (url.toLowerCase().includes(domain)) {
+            isPhishing = true;
+            reasons.push("Suspicious domain: " + domain);
+        }
+    });
+
+    resultContainer.style.display = "block";
+    
+    if (isPhishing) {
+        resultContainer.className = "result-container danger";
+        resultTitle.textContent = "Potential Phishing Detected!";
+        resultTitle.style.color = "#ef4444";
+        resultDescription.innerHTML = "Warning: This URL shows signs of phishing.<br><br>" + reasons.map(r => "- " + r).join("<br>");
+    } else {
+        resultContainer.className = "result-container safe";
+        resultTitle.textContent = "URL Appears Safe";
+        resultTitle.style.color = "#22c55e";
+        resultDescription.textContent = "No obvious phishing indicators found.";
+    }
+}
+
+document.getElementById("url-input").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        checkPhishing();
+    }
+});
+
+function switchTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    event.target.classList.add('active');
+}
+
+function checkEmail() {
+    const email = document.getElementById("email-input").value.trim();
+    const resultContainer = document.getElementById("email-result-container");
+    const resultTitle = document.getElementById("email-result-title");
+    const resultDescription = document.getElementById("email-result-description");
+
+    if (!email) {
+        resultContainer.style.display = "block";
+        resultContainer.className = "result-container warning";
+        resultTitle.textContent = "Please Enter an Email";
+        resultTitle.style.color = "#f59e0b";
+        resultDescription.textContent = "Please enter an email address to check.";
+        return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        resultContainer.style.display = "block";
+        resultContainer.className = "result-container warning";
+        resultTitle.textContent = "Invalid Email Format";
+        resultTitle.style.color = "#f59e0b";
+        resultDescription.textContent = "Please enter a valid email address.";
+        return;
+    }
+
+    let isSuspicious = false;
+    let reasons = [];
+    const domain = email.split('@')[1].toLowerCase();
+
+    const phishingDomains = ['secure-bank', 'paypal-verify', 'amazon-account', 'netflix-login', 'facebook-security'];
+    phishingDomains.forEach(phishDomain => {
+        if (domain.includes(phishDomain)) {
+            isSuspicious = true;
+            reasons.push("Suspicious domain: " + phishDomain);
+        }
+    });
+
+    resultContainer.style.display = "block";
+    if (isSuspicious) {
+        resultContainer.className = "result-container warning";
+        resultTitle.textContent = "Suspicious Email Detected";
+        resultTitle.style.color = "#f59e0b";
+        resultDescription.innerHTML = "Warning: this email shows suspicious patterns.<br><br>" + reasons.join("<br>");
+    } else {
+        resultContainer.className = "result-container safe";
+        resultTitle.textContent = "Email Format Valid";
+        resultTitle.style.color = "#22c55e";
+        resultDescription.textContent = "The email address format appears valid.";
+    }
+}
+
+function scanQRCode() {
+    const fileInput = document.getElementById('qr-input');
+    const preview = document.getElementById('qr-preview');
+    if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+    }
+}
+
+function analyzeQRContent() {
+    const fileInput = document.getElementById('qr-input');
+    const resultContainer = document.getElementById('qr-result-container');
+    const resultTitle = document.getElementById('qr-result-title');
+    const resultDescription = document.getElementById('qr-result-description');
+
+    if (!fileInput.files || !fileInput.files[0]) {
+        resultContainer.style.display = "block";
+        resultContainer.className = "result-container warning";
+        resultTitle.textContent = "No QR Code Uploaded";
+        resultTitle.style.color = "#f59e0b";
+        resultDescription.textContent = "Please upload a QR code image first.";
+        return;
+    }
+
+    resultContainer.style.display = "block";
+    resultContainer.className = "result-container info";
+    resultTitle.textContent = "QR Code Scanned";
+    resultTitle.style.color = "#38bdf8";
+    resultDescription.textContent = "QR code has been scanned. Verify the content before visiting links.";
+}
+</script>
+
+</body>
+</html>

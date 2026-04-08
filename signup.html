@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - Cyber Security Awareness</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chatbot-styles.css">
+    <style>
+        .math-captcha {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+        }
+        .math-input {
+            font-size: 1.1em;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Cyber Security Awareness</h1>
+    <p>Stay Safe • Stay Secure • Stay Smart</p>
+</header>
+
+<section class="signup-section">
+    <h2>🔐 Sign Up</h2>
+    <form class="signup-form" id="signup-form">
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required autocomplete="username">
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <div class="password-wrapper">
+                <input type="password" id="password" name="password" required autocomplete="new-password">
+                <span class="toggle-password" onclick="togglePassword('password')">👁️</span>
+            </div>
+        </div>
+<div class="form-group">
+            <label for="confirm-password">Confirm Password:</label>
+            <div class="password-wrapper">
+                <input type="password" id="confirm-password" name="confirm-password" required autocomplete="new-password">
+                <span class="toggle-password" onclick="togglePassword('confirm-password')">👁️</span>
+            </div>
+        </div>
+        <!-- Google reCAPTCHA v2 Widget -->
+        <div class="form-group">
+<div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
+        </div>
+        <!-- Bot detection hidden field -->
+        <input type="hidden" id="behavior-data" name="behaviorData" value="">
+        <button type="submit" class="signup-btn">Sign Up</button>
+    </form>
+    <p class="login-link">Already have an account? <a href="login.html">Login here</a></p>
+    <p class="profile-link"><a href="profile.html">View Profile</a></p>
+</section>
+
+<footer>
+    <p>© 2026 Cyber Security Awareness Project</p>
+</footer>
+
+<!-- Chatbot Fixed Icon (Bottom Left) -->
+<a href="#" onclick="toggleChatbot()" class="chatbot-icon-fixed" title="AI Assistant">🤖</a>
+
+<!-- Chatbot Popup -->
+<div id="chatbot-popup" class="chatbot-popup" style="display: none;">
+    <div class="chatbox">
+        <div class="header">
+            <span>🤖 Cyber Awareness Bot</span>
+            <span onclick="toggleChatbot()" style="cursor: pointer; float: right;">✕</span>
+        </div>
+        <div class="messages" id="chatbot-messages">
+            <div class="msg bot">
+                Hello 👋 I'm your Cyber Awareness Assistant.<br>
+                Ask me about phishing, passwords, QR attacks, or email safety.
+            </div>
+        </div>
+        <div class="input-box">
+            <input type="text" id="chatbot-input" placeholder="Type your question...">
+            <button onclick="chatbotSend()">Send</button>
+        </div>
+    </div>
+</div>
+
+<!-- Behavior Tracking Script -->
+<script src="behavior-tracker.js"></script>
+<script src="api.js"></script>
+<script src="script.js"></script>
+
+<!-- Initialize behavior tracker when page loads -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize behavior tracking on page load
+        if (window.behaviorTracker) {
+            window.behaviorTracker.init();
+        }
+        
+        // Attach behavior tracker to form
+        const signupForm = document.getElementById('signup-form');
+        if (signupForm) {
+            signupForm.addEventListener('submit', function(e) {
+                // Collect behavior data before submit
+                if (window.behaviorTracker) {
+                    const behaviorData = window.behaviorTracker.collectData();
+                    document.getElementById('behavior-data').value = JSON.stringify(behaviorData);
+                }
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
+

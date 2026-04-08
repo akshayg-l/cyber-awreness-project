@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile - Cyber Security Awareness</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chatbot-styles.css">
+    <link rel="stylesheet" href="cas-styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Cyber Security Awareness</h1>
+    <p>Stay Safe • Stay Secure • Stay Smart</p>
+    <div class="header-buttons">
+        <a href="index.html" class="back-btn">Home</a>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+</header>
+
+<div class="profile-container">
+    <section class="profile-section">
+        <h2>👤 My Profile</h2>
+        <div class="profile-pic-container">
+            <div class="profile-pic" id="profile-pic-display">
+                <span id="profile-pic-initial">?</span>
+            </div>
+            <div class="profile-pic-buttons">
+                <label for="profile-pic-input" class="change-pic-btn">Change Photo</label>
+                <button onclick="removeProfilePic()" class="remove-pic-btn">Remove Photo</button>
+            </div>
+            <input type="file" id="profile-pic-input" accept="image/*" style="display: none;" onchange="handleProfilePicChange(event)">
+        </div>
+        <div class="profile-info">
+            <div class="profile-item">
+                <label for="profile-username">Username:</label>
+                <span id="profile-username" class="profile-value">Loading...</span>
+            </div>
+            <div class="profile-item">
+                <label for="profile-email">Email:</label>
+                <span id="profile-email" class="profile-value">Loading...</span>
+            </div>
+            <div class="profile-item">
+                <label for="profile-date">Account Created:</label>
+                <span id="profile-date" class="profile-value">Loading...</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="cas-section">
+        <h2>🛡️ Cyber Awareness Score</h2>
+        <div id="cas-display" class="cas-display">
+            <p class="loading">Loading your score...</p>
+        </div>
+        
+        <div class="quiz-history-content">
+            <h3>📝 Quiz History</h3>
+            <div id="quiz-history-list" class="quiz-history-list">
+                <p class="no-history">No quiz attempts yet. Take a quiz to see your history!</p>
+            </div>
+            <a href="quiz.html" class="take-quiz-btn">Take New Quiz</a>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>📋 About Us</h2>
+        <div class="about-content">
+            <div class="about-item">
+                <h3>🎯 Our Mission</h3>
+                <p>We are dedicated to spreading cybersecurity awareness and helping people stay safe online. Our platform provides essential tools and knowledge to protect against digital threats.</p>
+            </div>
+            <div class="about-item">
+                <h3>🛡️ What We Offer</h3>
+                <ul>
+                    <li>Password Safety - Learn how to create and manage strong passwords</li>
+                    <li>Phishing Awareness - Identify and avoid phishing attacks</li>
+                    <li>Malware Protection - Understand malware threats and prevention</li>
+                    <li>Safe Internet Practices - Best practices for browsing safely</li>
+                </ul>
+            </div>
+            <div class="about-item">
+                <h3>🌍 Our Goal</h3>
+                <p>To create a safer digital environment by educating individuals and organizations about cybersecurity best practices. We believe everyone deserves to be safe online.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <h2>📞 Contact Us</h2>
+        <div class="contact-content">
+            <div class="contact-item">
+                <h3>✉️ Email</h3>
+                <p>support@cybersecurityawareness.com</p>
+            </div>
+            <div class="contact-item">
+                <h3>📱 Phone</h3>
+                <p>+1 (555) 123-4567</p>
+            </div>
+            <div class="contact-item">
+                <h3>🌐 Website</h3>
+                <p>www.cybersecurityawareness.com</p>
+            </div>
+            <div class="contact-item">
+                <h3>🏢 Address</h3>
+                <p>123 Security Lane, Tech City, TC 12345</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>© 2026 Cyber Security Awareness Project</p>
+</footer>
+
+<!-- Chatbot Fixed Icon (Bottom Left) -->
+<a href="#" onclick="toggleChatbot()" class="chatbot-icon-fixed" title="AI Assistant">🤖</a>
+
+<!-- Chatbot Popup -->
+<div id="chatbot-popup" class="chatbot-popup" style="display: none;">
+    <div class="chatbox">
+        <div class="header">
+            <span>🤖 Cyber Awareness Bot</span>
+            <span onclick="toggleChatbot()" style="cursor: pointer; float: right;">✕</span>
+        </div>
+        <div class="messages" id="chatbot-messages">
+            <div class="msg bot">
+                Hello 👋 I'm your Cyber Awareness Assistant.<br>
+                Ask me about phishing, passwords, QR attacks, or email safety.
+            </div>
+        </div>
+        <div class="input-box">
+            <input type="text" id="chatbot-input" placeholder="Type your question...">
+            <button onclick="chatbotSend()">Send</button>
+        </div>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script src="script.js"></script>
+<script src="quiz-history.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Cyber Security Awareness</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google reCAPTCHA v2 -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 20px;
+    }
+    
+    .login-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 40px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    
+    .login-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .login-header h1 {
+      color: #1e3a5f;
+      margin: 0 0 10px 0;
+      font-size: 28px;
+    }
+    
+    .login-header p {
+      color: #64748b;
+      margin: 0;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #334155;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: all 0.3s;
+      box-sizing: border-box;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+    
+    .login-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+    
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+    }
+    
+    .login-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .signup-link {
+      text-align: center;
+      margin-top: 25px;
+      color: #64748b;
+    }
+    
+    .signup-link a {
+      color: #3b82f6;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+    
+    .error-message {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      display: none;
+    }
+    
+    .info-message {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      display: none;
+    }
+    
+    .password-wrapper {
+      position: relative;
+    }
+    
+    .toggle-password {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-header">
+    <h1>🔐 Welcome Back</h1>
+    <p>Login to Cyber Security Awareness</p>
+  </div>
+  
+  <div id="errorMessage" class="error-message"></div>
+  <div id="infoMessage" class="info-message"></div>
+  
+<form id="loginForm">
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="password-wrapper">
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        <span class="toggle-password" onclick="togglePassword('password')">👁️</span>
+      </div>
+    </div>
+    
+    <!-- Google reCAPTCHA v2 Widget -->
+    <div class="form-group">
+<div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
+    </div>
+    
+    <button type="submit" class="login-btn" id="loginBtn">Send Verification Code</button>
+  </form>
+  
+  <div class="signup-link">
+    Don't have an account? <a href="otp-signup.html">Sign up here</a>
+  </div>
+</div>
+
+<script>
+  const API_BASE = '';
+
+  // Store email for OTP verification
+  let userEmail = '';
+
+  function togglePassword(fieldId) {
+    const field = document.getElementById(fieldId);
+    field.type = field.type === 'password' ? 'text' : 'password';
+  }
+
+  function showError(message) {
+    const errorDiv = document.getElementById('errorMessage');
+    errorDiv.textContent = message;
+    errorDiv.style.display = 'block';
+    document.getElementById('infoMessage').style.display = 'none';
+  }
+
+  function showInfo(message) {
+    const infoDiv = document.getElementById('infoMessage');
+    infoDiv.textContent = message;
+    infoDiv.style.display = 'block';
+    document.getElementById('errorMessage').style.display = 'none';
+  }
+
+  /**
+   * Get reCAPTCHA token from the widget
+   * @returns {string|null} The CAPTCHA token or null if not verified
+   */
+  function getRecaptchaToken() {
+    if (typeof grecaptcha !== 'undefined') {
+      const recaptchaResponse = grecaptcha.getResponse();
+      if (recaptchaResponse) {
+        return recaptchaResponse;
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Reset reCAPTCHA widget
+   */
+  function resetRecaptcha() {
+    if (typeof grecaptcha !== 'undefined') {
+      grecaptcha.reset();
+    }
+  }
+
+  async function handleLogin(event) {
+    event.preventDefault();
+    
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const loginBtn = document.getElementById('loginBtn');
+
+    // Validation
+    if (!email || !password) {
+      showError('Email and password are required.');
+      return;
+    }
+
+    // Get CAPTCHA token
+    const captchaToken = getRecaptchaToken();
+    if (!captchaToken) {
+      showError('Please complete the CAPTCHA verification!');
+      return;
+    }
+
+    // Store email for next step
+    userEmail = email;
+
+    // Disable button during request
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'Sending Code...';
+
+    try {
+      const response = await fetch(`${API_BASE}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          email, 
+          password,
+          captchaToken: captchaToken
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        // Reset CAPTCHA on error
+        resetRecaptcha();
+        throw new Error(data.error || 'Login failed');
+      }
+
+      // Store email in sessionStorage for OTP page
+      sessionStorage.setItem('loginEmail', email);
+
+      // Show success and redirect to OTP page
+      showInfo('Verification code sent! Redirecting...');
+      
+      setTimeout(() => {
+        window.location.href = 'otp-verify.html';
+      }, 1500);
+
+    } catch (error) {
+      showError(error.message);
+    } finally {
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'Send Verification Code';
+    }
+  }
+
+  // Add event listener
+  document.getElementById('loginForm').addEventListener('submit', handleLogin);
+</script>
+
+</body>
+</html>
+

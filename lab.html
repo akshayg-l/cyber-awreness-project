@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Mini Lab - Cyber Security Awareness</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+
+<header>
+    <h1>Cyber Security Awareness</h1>
+    <p>Stay Safe • Stay Secure • Stay Smart</p>
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="lab.html" class="active">Mini Lab</a>
+    </nav>
+<button class="hamburger-btn" onclick="toggleHamburger()" title="Menu">☰</button>
+    <div class="hamburger-menu" id="hamburgerMenu">
+      <a href="setting.html" class="hamburger-item">⚙️ Settings</a>
+      <a href="#" onclick="toggleTheme()" class="hamburger-item">🌙 Theme</a>
+      <a href="#" onclick="handleProfileClick(event)" class="hamburger-item">👤 Profile</a>
+    </div>
+
+</header>
+
+<section class="lab-container">
+    <h2>🔬 Cyber Mini Lab</h2>
+    <p class="lab-intro">Learn cybersecurity concepts through interactive exercises!</p>
+
+    <div class="lab-tabs">
+        <button class="lab-tab active" onclick="showLab(1)">📧 Phishing Detector</button>
+        <button class="lab-tab" onclick="showLab(2)">🔑 Password Tester</button>
+        <button class="lab-tab" onclick="showLab(3)">🔗 URL Safety Checker</button>
+    </div>
+
+    <!-- Lab 1: Phishing Email Detector -->
+    <div id="lab-1" class="lab-content active">
+        <h3>📧 Phishing Email Detector</h3>
+        <p class="lab-description">Analyze the email below and identify the suspicious elements by clicking on them.</p>
+        
+        <div class="email-sample" id="email-sample">
+            <div class="email-header">
+                <p><strong>From:</strong> <span class="clickable suspicious" data-type="fake-sender" title="Click if suspicious">security@amaz0n-support.com</span></p>
+                <p><strong>To:</strong> you@example.com</p>
+                <p><strong>Subject:</strong> <span class="clickable suspicious" data-type="urgent-subject" title="Click if suspicious">URGENT: Your Account Will Be Suspended!</span></p>
+            </div>
+            <div class="email-body">
+                <p>Dear Valued Customer,</p>
+                <p>We have detected unusual activity on your account. Your account will be <span class="clickable suspicious" data-type="threat" title="Click if suspicious">permanently suspended within 24 hours</span> unless you verify your information immediately.</p>
+                <p>Click here to verify: <span class="clickable suspicious" data-type="fake-link" title="Click if suspicious">http://amaz0n-verify.tk/secure</span></p>
+                <p>Please provide your <span class="clickable suspicious" data-type="sensitive-info" title="Click if suspicious">credit card details</span> and password to restore access.</p>
+                <p>Thank you,<br>Amazon Security Team</p>
+            </div>
+        </div>
+
+        <div class="lab-actions">
+            <button class="check-btn" onclick="checkPhishing()">Check Answers</button>
+            <button class="reset-btn" onclick="resetPhishing()">Reset</button>
+        </div>
+
+        <div id="phishing-result" class="lab-result"></div>
+    </div>
+
+    <!-- Lab 2: Password Strength Tester -->
+    <div id="lab-2" class="lab-content">
+        <h3>🔑 Password Strength Tester</h3>
+        <p class="lab-description">Enter a password to test its strength and get improvement suggestions.</p>
+        
+        <div class="password-tester">
+            <div class="password-input-wrapper">
+                <input type="password" id="password-input" placeholder="Enter a password to test" oninput="checkPassword()">
+                <span class="toggle-password" onclick="toggleLabPassword()">👁️</span>
+            </div>
+            
+            <div class="strength-meter">
+                <div class="strength-bar">
+                    <div id="strength-fill" class="strength-fill"></div>
+                </div>
+                <span id="strength-text" class="strength-text">Enter a password</span>
+            </div>
+
+            <div id="password-criteria" class="password-criteria">
+                <div class="criteria-item" id="criteria-length">
+                    <span class="criteria-icon">○</span>
+                    <span>At least 8 characters</span>
+                </div>
+                <div class="criteria-item" id="criteria-uppercase">
+                    <span class="criteria-icon">○</span>
+                    <span>Contains uppercase letter</span>
+                </div>
+                <div class="criteria-item" id="criteria-lowercase">
+                    <span class="criteria-icon">○</span>
+                    <span>Contains lowercase letter</span>
+                </div>
+                <div class="criteria-item" id="criteria-number">
+                    <span class="criteria-icon">○</span>
+                    <span>Contains number</span>
+                </div>
+                <div class="criteria-item" id="criteria-special">
+                    <span class="criteria-icon">○</span>
+                    <span>Contains special character (!@#$%^&*)</span>
+                </div>
+            </div>
+
+            <div id="password-suggestions" class="lab-result"></div>
+        </div>
+    </div>
+
+    <!-- Lab 3: URL Safety Checker -->
+    <div id="lab-3" class="lab-content">
+        <h3>🔗 URL Safety Checker</h3>
+        <p class="lab-description">Enter a URL to check if it's safe or potentially dangerous.</p>
+        
+        <div class="url-checker">
+            <div class="url-input-wrapper">
+                <input type="text" id="url-input" placeholder="Enter a URL to check (e.g., https://www.example.com)">
+                <button class="check-url-btn" onclick="checkURL()">Check URL</button>
+            </div>
+
+            <div id="url-result" class="lab-result"></div>
+
+            <div class="url-safety-tips">
+                <h4>🔍 Red Flags to Look For:</h4>
+                <ul>
+                    <li><strong>HTTP instead of HTTPS</strong> - Not secure</li>
+                    <li><strong>Typosquatting</strong> - Domains like "amaz0n.com" instead of "amazon.com"</li>
+                    <li><strong>Unusual TLDs</strong> - .tk, .ml, .ga, .xyz often used by scammers</li>
+                    <li><strong>Long random strings</strong> - "secure-login-banking-12345.com"</li>
+                    <li><strong>IP addresses</strong> - Direct IP addresses instead of domain names</li>
+                    <li><strong>Excessive subdomains</strong> - "secure.bank.login-verify.com"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Cyber Security Awareness Project</p>
+</footer>
+
+<script src="lab.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+
